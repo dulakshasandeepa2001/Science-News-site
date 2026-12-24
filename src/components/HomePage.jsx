@@ -33,6 +33,7 @@ import {
   Zap,
   Orbit,
   Wand2,
+  TrendingUp,
 } from 'lucide-react';
 
 // Magnetic Cursor-Attracting Button (Organic Spring Physics)
@@ -334,6 +335,35 @@ const HomePage = () => {
       ],
       ctaText: 'Launch Smart BMI & BRI Calculator',
     },
+    {
+      id: 'compound-interest-calculator',
+      title: 'Compound Interest & Wealth Growth Calculator',
+      badge: 'SIP & $1M Milestone',
+      path: '/compound-interest-calculator',
+      icon: TrendingUp,
+      accentBorder: 'hover:border-amber-500/60',
+      iconStyle: 'text-amber-500 bg-amber-500/15 border-amber-500/25',
+      badgeStyle: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+      dotColor: 'bg-amber-500',
+      checkColor: 'text-amber-500',
+      orbBg: 'bg-amber-500',
+      glowColor: 'rgba(245, 158, 11, 0.14)',
+      rimColor: 'rgba(245, 158, 11, 0.45)',
+      ctaStyle: 'bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-amber-500/25',
+      description:
+        'Interactive wealth compounding and monthly SIP calculator featuring a glowing Recharts growth curve, Rule of 72 doubling speed, inflation adjustment, and your When You Hit $1M milestone.',
+      metrics: [
+        { label: 'Compounding', value: 'Daily / Monthly / Yr' },
+        { label: 'Visualizations', value: 'Live Growth Curve' },
+      ],
+      features: [
+        'Interactive monthly SIP & lump-sum sliders across 5 currencies',
+        'Glowing Recharts exponential wealth vs. contributions graph',
+        'Dynamic "When You Hit $1M" milestone & Rule of 72 badge',
+        'Inflation-adjusted real purchasing power & full yearly table',
+      ],
+      ctaText: 'Launch Compound Interest Calculator',
+    },
   ];
 
   const faqs = [
@@ -561,6 +591,17 @@ const HomePage = () => {
                   >
                     <Scale size={18} />
                     Smart BMI &amp; BRI Calculator
+                    <ArrowRight size={16} />
+                  </Link>
+                </MagneticButton>
+
+                <MagneticButton>
+                  <Link
+                    to="/compound-interest-calculator"
+                    className="glass-shimmer inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-semibold px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/25 transition-all text-sm"
+                  >
+                    <TrendingUp size={18} />
+                    Compound Interest &amp; SIP
                     <ArrowRight size={16} />
                   </Link>
                 </MagneticButton>
@@ -891,7 +932,7 @@ const HomePage = () => {
                 </Link>
               </motion.div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                 {calculators.map((tool, index) => (
                   <HolographicGlassCard key={tool.id} tool={tool} index={index} />
                 ))}

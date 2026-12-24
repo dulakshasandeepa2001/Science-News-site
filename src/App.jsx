@@ -7,6 +7,7 @@ import TermsPage from './components/TermsPage.jsx';
 import DisclaimerPage from './components/DisclaimerPage.jsx';
 import BMICalculatorPage from './components/BMICalculatorPage.jsx';
 import PeriodCalculatorPage from './components/PeriodCalculatorPage.jsx';
+import CompoundInterestCalculatorPage from './components/CompoundInterestCalculatorPage.jsx';
 import HealthToolsHubPage from './components/HealthToolsHubPage.jsx';
 import NotFoundPage from './components/NotFoundPage.jsx';
 import CookieConsent from './components/CookieConsent.jsx';
@@ -36,6 +37,10 @@ function App() {
         <Route path="/tools/period-calculator" element={<PeriodCalculatorPage />} />
         <Route path="/menses-calculator" element={<PeriodCalculatorPage />} />
         <Route path="/ovulation-calculator" element={<PeriodCalculatorPage />} />
+        <Route path="/compound-interest-calculator" element={<CompoundInterestCalculatorPage />} />
+        <Route path="/tools/compound-interest-calculator" element={<CompoundInterestCalculatorPage />} />
+        <Route path="/sip-calculator" element={<CompoundInterestCalculatorPage />} />
+        <Route path="/investment-calculator" element={<CompoundInterestCalculatorPage />} />
 
         {/* 404 Fallback */}
         <Route path="*" element={<NotFoundPage />} />

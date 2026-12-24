@@ -10,6 +10,7 @@ import {
   Activity,
   Scale,
   Droplets,
+  TrendingUp,
   Info,
   Mail,
 } from 'lucide-react';
@@ -54,7 +55,15 @@ const Header = () => {
             className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
           >
             <Scale className="h-4 w-4 text-emerald-500" />
-            <span>BMI &amp; BRI Calculator</span>
+            <span>BMI &amp; BRI</span>
+          </Link>
+
+          <Link
+            to="/compound-interest-calculator"
+            className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+          >
+            <TrendingUp className="h-4 w-4 text-amber-500" />
+            <span>Compound Interest</span>
           </Link>
 
           <Link
@@ -144,6 +153,27 @@ const Header = () => {
                       </div>
                       <p className="text-[11px] text-muted-foreground font-normal">
                         BMI, BRI, Ponderal &amp; GLP-1 Eligibility
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                </Link>
+
+                <Link
+                  to="/compound-interest-calculator"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-xl border bg-amber-500/5 border-amber-500/20 hover:bg-amber-500/10 transition-all text-sm font-semibold"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                      <TrendingUp className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-foreground">Compound Interest &amp; SIP Calculator</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground font-normal">
+                        Wealth growth curve &amp; $1M milestone
                       </p>
                     </div>
                   </div>

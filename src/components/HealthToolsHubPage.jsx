@@ -11,7 +11,8 @@ import {
   CheckCircle2,
   Sparkles,
   Droplets,
-  Calendar
+  Calendar,
+  TrendingUp
 } from 'lucide-react';
 
 export default function HealthToolsHubPage() {
@@ -51,6 +52,24 @@ export default function HealthToolsHubPage() {
         'GLP-1 (Ozempic/Wegovy) & Bariatric clinical screening checklist'
       ],
       ctaText: 'Launch BMI & BRI Calculator'
+    },
+    {
+      id: 'compound-interest-calculator',
+      title: 'Compound Interest & Wealth Growth Calculator',
+      badge: '2026 Interactive • New',
+      status: 'active',
+      path: '/compound-interest-calculator',
+      icon: TrendingUp,
+      color: 'text-amber-500 bg-amber-500/10 border-amber-500/20 group-hover:bg-amber-500/20',
+      description: 'Interactive SIP and compound interest wealth planner featuring glowing Recharts growth curves, Rule of 72 doubling speed, inflation adjustment, and your When You Hit $1M milestone.',
+      features: [
+        'Monthly SIP & initial lump-sum sliders across 5 currencies',
+        'Glowing Recharts exponential growth curve visualization',
+        'Dynamic "When You Hit $1M" milestone & Rule of 72 tracker',
+        'Inflation-adjusted real purchasing power toggle',
+        'Full year-by-year compounding schedule table'
+      ],
+      ctaText: 'Launch Compound Interest Calculator'
     }
   ];
 
