@@ -1,6 +1,6 @@
 # 📖 Complete SEO Optimization Documentation Index
 
-**Science News Site - 3I/ATLAS Interstellar Comet Article**
+**Calculator Site - 3I/ATLAS Interstellar Comet Article**
 **Project Completion Date**: October 30, 2025
 **Status**: ✅ **FULLY OPTIMIZED & DOCUMENTED**
 

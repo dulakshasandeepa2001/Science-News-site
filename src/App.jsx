@@ -1,9 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomePage from './components/HomePage.jsx';
-import BlogPage from './components/BlogPage.jsx';
-import BlogPostPage from './components/BlogPostPage.jsx';
-import CategoryPage from './components/CategoryPage.jsx';
-import ArticlePage from './components/ArticlePage.jsx';
 import AboutPage from './components/AboutPage.jsx';
 import PrivacyPolicyPage from './components/PrivacyPolicyPage.jsx';
 import ContactPage from './components/ContactPage.jsx';
@@ -21,20 +17,17 @@ function App() {
     <BrowserRouter>
       <CookieConsent />
       <Routes>
-        {/* Core Publication Hubs */}
+        {/* Home */}
         <Route path="/" element={<HomePage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:blogId" element={<BlogPostPage />} />
-        <Route path="/category/:categoryName" element={<CategoryPage />} />
-        
-        {/* Trust, Legal & E-E-A-T Editorial Pages */}
+
+        {/* Trust, Legal & AdSense Compliance Pages */}
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/disclaimer" element={<DisclaimerPage />} />
 
-        {/* Interactive Health & Clinical Utilities */}
+        {/* Interactive Health & Clinical Calculators */}
         <Route path="/health-tools" element={<HealthToolsHubPage />} />
         <Route path="/tools" element={<HealthToolsHubPage />} />
         <Route path="/bmi-calculator" element={<BMICalculatorPage />} />
@@ -43,9 +36,6 @@ function App() {
         <Route path="/tools/period-calculator" element={<PeriodCalculatorPage />} />
         <Route path="/menses-calculator" element={<PeriodCalculatorPage />} />
         <Route path="/ovulation-calculator" element={<PeriodCalculatorPage />} />
-
-        {/* Universal Canonical Article Route (Zero Redirect Multi-Mapping) */}
-        <Route path="/article/:articleId" element={<ArticlePage />} />
 
         {/* 404 Fallback */}
         <Route path="*" element={<NotFoundPage />} />

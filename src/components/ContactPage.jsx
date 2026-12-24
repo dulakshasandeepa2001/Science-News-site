@@ -47,7 +47,7 @@ export default function ContactPage() {
           access_key: "09db56eb-811c-43f6-95ff-4ce291ca8234", // Web3Forms public forwarding key
           name: formData.name,
           email: formData.email,
-          subject: `[Science News] ${formData.subject} - from ${formData.name}`,
+          subject: `[Calculator] ${formData.subject} - from ${formData.name}`,
           message: formData.message,
           to_email: EMAIL_ADDRESS
         })
@@ -72,17 +72,17 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEOHead 
-        title="Contact Us - Daily Science News"
-        description="Get in touch with the editorial team at Daily Science News. Send press releases, editorial feedback, or inquiries to founder Dulaksha Sandeepa."
-        keywords="contact science news, editorial contact, press release submission, Dulaksha Sandeepa email"
+      <SEOHead
+        title="Contact Us - Daily Calculator"
+        description="Get in touch with the editorial team at Daily Calculator. Send press releases, editorial feedback, or inquiries to founder Dulaksha Sandeepa."
+        keywords="contact Calculator, editorial contact, press release submission, Dulaksha Sandeepa email"
         canonicalUrl="https://sciencenewshub.click/contact"
         ogType="website"
       />
       <Header />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-5xl space-y-12">
-        
+
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-primary px-3 py-1 bg-primary/10 rounded-full">
@@ -95,18 +95,18 @@ export default function ContactPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          
+
           {/* Contact Info Sidebar */}
           <div className="space-y-6 lg:col-span-1">
             <div className="bg-card border p-6 rounded-2xl space-y-6 shadow-sm">
               <h3 className="text-lg font-bold border-b pb-3">Editorial Contact</h3>
-              
+
               <div className="space-y-5 text-sm">
                 <div className="space-y-2">
                   <span className="font-semibold block text-xs text-muted-foreground">Direct Email Address</span>
                   <div className="p-3 rounded-xl bg-muted border flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-foreground truncate select-all">{EMAIL_ADDRESS}</span>
-                    <button 
+                    <button
                       onClick={handleCopyEmail}
                       className="p-1.5 rounded-lg bg-background hover:bg-primary/10 hover:text-primary border transition-colors shrink-0"
                       title="Copy Email Address"
@@ -117,7 +117,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="pt-1">
-                  <a 
+                  <a
                     href={`mailto:${EMAIL_ADDRESS}`}
                     className="w-full py-2.5 px-4 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary font-semibold text-xs flex items-center justify-center gap-2 border border-primary/20 transition-colors"
                   >
@@ -166,9 +166,9 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-2xl font-bold">Message Sent Successfully!</h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
-                  Thank you for reaching out to Daily Science News. Your message has been routed directly to founder Dulaksha Sandeepa (<span className="font-semibold text-foreground">{EMAIL_ADDRESS}</span>).
+                  Thank you for reaching out to Daily Calculator. Your message has been routed directly to founder Dulaksha Sandeepa (<span className="font-semibold text-foreground">{EMAIL_ADDRESS}</span>).
                 </p>
-                <button 
+                <button
                   onClick={() => setSubmitted(false)}
                   className="px-6 py-2.5 bg-muted font-semibold text-sm rounded-xl hover:bg-muted/80 transition-colors mt-2"
                 >
@@ -178,28 +178,28 @@ export default function ContactPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <h3 className="text-xl font-bold border-b pb-4">Send a Direct Message</h3>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Your Name</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       required
                       placeholder="e.g. Dr. Alex Morgan"
                       value={formData.name}
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-4 py-2.5 text-sm border rounded-xl bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
                     />
                   </div>
 
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Your Email Address</label>
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       required
                       placeholder="name@example.com"
                       value={formData.email}
-                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-4 py-2.5 text-sm border rounded-xl bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
                     />
                   </div>
@@ -207,9 +207,9 @@ export default function ContactPage() {
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Subject / Topic</label>
-                  <select 
+                  <select
                     value={formData.subject}
-                    onChange={(e) => setFormData({...formData, subject: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full px-4 py-2.5 text-sm border rounded-xl bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
                   >
                     <option value="General Inquiry">General Inquiry</option>
@@ -221,27 +221,27 @@ export default function ContactPage() {
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Your Message</label>
-                  <textarea 
+                  <textarea
                     rows={5}
                     required
                     placeholder="Write your message details here..."
                     value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-2.5 text-sm border rounded-xl bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 resize-y"
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     disabled={loading}
                     className="flex-1 px-8 py-3 bg-primary text-primary-foreground font-bold text-sm rounded-xl hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-md active:scale-95 disabled:opacity-50"
                   >
                     <Send size={16} /> {loading ? "Sending Message..." : "Send Message Online"}
                   </button>
 
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={handleMailtoOpen}
                     className="px-6 py-3 bg-muted hover:bg-muted/80 text-foreground font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 border"
                   >

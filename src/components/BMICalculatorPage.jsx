@@ -3,24 +3,24 @@ import { Link } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import SEOHead from './SEOHead.jsx';
-import { 
-  Scale, 
-  Calculator, 
-  HeartPulse, 
-  Activity, 
-  Info, 
-  Sparkles, 
-  CheckCircle2, 
-  AlertTriangle, 
-  TrendingUp, 
-  Copy, 
-  Check, 
-  ChevronDown, 
-  ChevronUp, 
-  Share2, 
-  Stethoscope, 
-  Pill, 
-  RefreshCw, 
+import {
+  Scale,
+  Calculator,
+  HeartPulse,
+  Activity,
+  Info,
+  Sparkles,
+  CheckCircle2,
+  AlertTriangle,
+  TrendingUp,
+  Copy,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Share2,
+  Stethoscope,
+  Pill,
+  RefreshCw,
   ShieldCheck
 } from 'lucide-react';
 
@@ -36,7 +36,7 @@ export default function BMICalculatorPage() {
 
   // Unit System: 'metric' | 'imperial'
   const [unitSystem, setUnitSystem] = useState('metric');
-  
+
   // Demographics
   const [age, setAge] = useState(28);
   const [gender, setGender] = useState('male'); // 'male' | 'female'
@@ -108,26 +108,26 @@ export default function BMICalculatorPage() {
   const minHealthyWeightKg = minNormalBmi * (heightM * heightM);
   const maxHealthyWeightKg = maxNormalBmi * (heightM * heightM);
 
-  const minHealthyWeightDisp = unitSystem === 'metric' 
-    ? `${minHealthyWeightKg.toFixed(1)} kg` 
+  const minHealthyWeightDisp = unitSystem === 'metric'
+    ? `${minHealthyWeightKg.toFixed(1)} kg`
     : `${(minHealthyWeightKg * 2.20462).toFixed(1)} lbs`;
 
-  const maxHealthyWeightDisp = unitSystem === 'metric' 
-    ? `${maxHealthyWeightKg.toFixed(1)} kg` 
+  const maxHealthyWeightDisp = unitSystem === 'metric'
+    ? `${maxHealthyWeightKg.toFixed(1)} kg`
     : `${(maxHealthyWeightKg * 2.20462).toFixed(1)} lbs`;
 
   // 5. Weight difference to reach normal BMI
   let weightDifferenceText = '';
   if (weightValKg > maxHealthyWeightKg) {
     const diffKg = weightValKg - maxHealthyWeightKg;
-    const diffDisp = unitSystem === 'metric' 
-      ? `${diffKg.toFixed(1)} kg` 
+    const diffDisp = unitSystem === 'metric'
+      ? `${diffKg.toFixed(1)} kg`
       : `${(diffKg * 2.20462).toFixed(1)} lbs`;
     weightDifferenceText = `Lose ~${diffDisp} to reach a normal BMI`;
   } else if (weightValKg < minHealthyWeightKg) {
     const diffKg = minHealthyWeightKg - weightValKg;
-    const diffDisp = unitSystem === 'metric' 
-      ? `${diffKg.toFixed(1)} kg` 
+    const diffDisp = unitSystem === 'metric'
+      ? `${diffKg.toFixed(1)} kg`
       : `${(diffKg * 2.20462).toFixed(1)} lbs`;
     weightDifferenceText = `Gain ~${diffDisp} to reach a normal BMI`;
   } else {
@@ -181,7 +181,7 @@ export default function BMICalculatorPage() {
 
   // Copy Result Functionality
   const handleCopyResults = () => {
-    const summaryText = `Daily Science News BMI Assessment:
+    const summaryText = `Daily Calculator BMI Assessment:
 • BMI: ${bmi} kg/m² (${classification.label})
 • Healthy Weight Range: ${minHealthyWeightDisp} - ${maxHealthyWeightDisp}
 • Estimated Body Fat: ~${estimatedBodyFat}%
@@ -189,7 +189,7 @@ export default function BMICalculatorPage() {
 ${briValue ? `• Body Roundness Index (BRI): ${briValue} (WHtR: ${whtrValue})` : ''}
 • Clinical Weight Evaluation: ${isGLP1Eligible ? 'Meets FDA BMI baseline for GLP-1 weight management evaluation' : 'Below standard GLP-1 weight loss criteria'}
 Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
-    
+
     navigator.clipboard.writeText(summaryText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
@@ -254,7 +254,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
-      <SEOHead 
+      <SEOHead
         title="BMI Calculator - Free Body Mass Index & BRI Calculator (Metric & Imperial)"
         description="Calculate your Body Mass Index (BMI), Body Roundness Index (BRI), healthy weight range, and GLP-1 eligibility with our free 2026 interactive clinical health calculator."
         keywords="bmi calculator, body mass index calculator, calculate bmi, check my bmi, metric bmi calculator, imperial bmi calculator, body roundness index calculator, bri vs bmi, bmi requirements for ozempic, healthy bmi range, asian bmi calculator"
@@ -266,7 +266,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
       <Header />
 
       <main className="flex-1 container mx-auto px-4 py-8 md:py-12 max-w-6xl space-y-10">
-        
+
         {/* Navigation Breadcrumb to Health Tools Hub */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
           <Link to="/" className="hover:text-primary transition-colors">Home</Link>
@@ -293,29 +293,27 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
         {/* The Calculator Application Widget */}
         <section className="bg-card border rounded-3xl p-5 sm:p-8 md:p-10 shadow-lg space-y-8">
-          
+
           {/* Unit Toggle & Fast Options Bar */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b pb-6">
             <div className="flex items-center gap-2 p-1.5 bg-muted rounded-2xl w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setUnitSystem('metric')}
-                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
-                  unitSystem === 'metric' 
-                    ? 'bg-background text-foreground shadow-sm' 
+                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${unitSystem === 'metric'
+                    ? 'bg-background text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
-                }`}
+                  }`}
               >
                 Metric Units (cm, kg)
               </button>
               <button
                 type="button"
                 onClick={() => setUnitSystem('imperial')}
-                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
-                  unitSystem === 'imperial' 
-                    ? 'bg-background text-foreground shadow-sm' 
+                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${unitSystem === 'imperial'
+                    ? 'bg-background text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
-                }`}
+                  }`}
               >
                 US / Imperial (ft, in, lbs)
               </button>
@@ -324,8 +322,8 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
             {/* Demographic Toggles */}
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
               <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer select-none bg-muted/60 px-3 py-2 rounded-xl border hover:bg-muted transition-colors">
-                <input 
-                  type="checkbox" 
+                <input
+                  type="checkbox"
                   checked={useAsianCriteria}
                   onChange={(e) => setUseAsianCriteria(e.target.checked)}
                   className="rounded text-primary focus:ring-primary"
@@ -334,8 +332,8 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
               </label>
 
               <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer select-none bg-muted/60 px-3 py-2 rounded-xl border hover:bg-muted transition-colors">
-                <input 
-                  type="checkbox" 
+                <input
+                  type="checkbox"
                   checked={isAthlete}
                   onChange={(e) => setIsAthlete(e.target.checked)}
                   className="rounded text-primary focus:ring-primary"
@@ -347,10 +345,10 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
           {/* Calculator Grid: Inputs (Left) & Real-Time Diagnostics (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* Left Inputs Column (5 Cols) */}
             <div className="lg:col-span-5 space-y-6">
-              
+
               {/* Gender & Age Selection */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
@@ -359,18 +357,16 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                     <button
                       type="button"
                       onClick={() => setGender('male')}
-                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${
-                        gender === 'male' ? 'bg-primary text-primary-foreground border-primary shadow-sm' : 'bg-muted/40 hover:bg-muted'
-                      }`}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${gender === 'male' ? 'bg-primary text-primary-foreground border-primary shadow-sm' : 'bg-muted/40 hover:bg-muted'
+                        }`}
                     >
                       Male
                     </button>
                     <button
                       type="button"
                       onClick={() => setGender('female')}
-                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${
-                        gender === 'female' ? 'bg-primary text-primary-foreground border-primary shadow-sm' : 'bg-muted/40 hover:bg-muted'
-                      }`}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${gender === 'female' ? 'bg-primary text-primary-foreground border-primary shadow-sm' : 'bg-muted/40 hover:bg-muted'
+                        }`}
                     >
                       Female
                     </button>
@@ -379,11 +375,11 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
                 <div className="space-y-1.5">
                   <label htmlFor={ageInputId} className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">Age (Years)</label>
-                  <input 
+                  <input
                     id={ageInputId}
-                    type="number" 
-                    min={2} 
-                    max={120} 
+                    type="number"
+                    min={2}
+                    max={120}
                     value={age}
                     onChange={(e) => setAge(Math.max(2, Math.min(120, Number(e.target.value) || 0)))}
                     className="w-full px-3.5 py-2 text-sm font-semibold border rounded-xl bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -399,19 +395,19 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                       <label htmlFor={heightCmInputId} className="font-bold uppercase tracking-wider text-muted-foreground">Height (Centimeters)</label>
                       <span className="font-bold text-primary">{heightCm} cm ({(heightCm / 100).toFixed(2)} m)</span>
                     </div>
-                    <input 
+                    <input
                       id={heightCmInputId}
-                      type="number" 
-                      min={60} 
-                      max={250} 
+                      type="number"
+                      min={60}
+                      max={250}
                       value={heightCm}
                       onChange={(e) => setHeightCm(Number(e.target.value) || 0)}
                       className="w-full px-4 py-2.5 text-base font-bold border rounded-xl bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     />
-                    <input 
-                      type="range" 
-                      min={100} 
-                      max={220} 
+                    <input
+                      type="range"
+                      min={100}
+                      max={220}
                       value={heightCm}
                       onChange={(e) => setHeightCm(Number(e.target.value))}
                       className="w-full accent-primary h-1.5 bg-muted rounded-lg cursor-pointer"
@@ -423,19 +419,19 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                       <label htmlFor={weightKgInputId} className="font-bold uppercase tracking-wider text-muted-foreground">Weight (Kilograms)</label>
                       <span className="font-bold text-primary">{weightKg} kg ({(weightKg * 2.20462).toFixed(1)} lbs)</span>
                     </div>
-                    <input 
+                    <input
                       id={weightKgInputId}
-                      type="number" 
-                      min={20} 
-                      max={300} 
+                      type="number"
+                      min={20}
+                      max={300}
                       value={weightKg}
                       onChange={(e) => setWeightKg(Number(e.target.value) || 0)}
                       className="w-full px-4 py-2.5 text-base font-bold border rounded-xl bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     />
-                    <input 
-                      type="range" 
-                      min={35} 
-                      max={160} 
+                    <input
+                      type="range"
+                      min={35}
+                      max={160}
                       value={weightKg}
                       onChange={(e) => setWeightKg(Number(e.target.value))}
                       className="w-full accent-primary h-1.5 bg-muted rounded-lg cursor-pointer"
@@ -450,11 +446,11 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                       </label>
                       <span className="font-semibold text-xs text-muted-foreground">{waistCm} cm</span>
                     </div>
-                    <input 
+                    <input
                       id={waistCmInputId}
-                      type="number" 
-                      min={40} 
-                      max={180} 
+                      type="number"
+                      min={40}
+                      max={180}
                       value={waistCm}
                       onChange={(e) => setWaistCm(Number(e.target.value) || 0)}
                       placeholder="e.g. 82 cm (optional)"
@@ -470,11 +466,11 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label htmlFor={heightFtInputId} className="text-[11px] font-semibold text-muted-foreground">Feet (ft)</label>
-                        <input 
+                        <input
                           id={heightFtInputId}
-                          type="number" 
-                          min={2} 
-                          max={8} 
+                          type="number"
+                          min={2}
+                          max={8}
                           value={heightFt}
                           onChange={(e) => setHeightFt(Number(e.target.value) || 0)}
                           className="w-full px-4 py-2 text-base font-bold border rounded-xl bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -482,11 +478,11 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                       </div>
                       <div>
                         <label htmlFor={heightInInputId} className="text-[11px] font-semibold text-muted-foreground">Inches (in)</label>
-                        <input 
+                        <input
                           id={heightInInputId}
-                          type="number" 
-                          min={0} 
-                          max={11} 
+                          type="number"
+                          min={0}
+                          max={11}
                           value={heightIn}
                           onChange={(e) => setHeightIn(Number(e.target.value) || 0)}
                           className="w-full px-4 py-2 text-base font-bold border rounded-xl bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -501,19 +497,19 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                       <label htmlFor={weightLbsInputId} className="font-bold uppercase tracking-wider text-muted-foreground">Weight (Pounds / lbs)</label>
                       <span className="font-bold text-primary">{weightLbs} lbs ({(weightLbs * 0.453592).toFixed(1)} kg)</span>
                     </div>
-                    <input 
+                    <input
                       id={weightLbsInputId}
-                      type="number" 
-                      min={40} 
-                      max={600} 
+                      type="number"
+                      min={40}
+                      max={600}
                       value={weightLbs}
                       onChange={(e) => setWeightLbs(Number(e.target.value) || 0)}
                       className="w-full px-4 py-2.5 text-base font-bold border rounded-xl bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     />
-                    <input 
-                      type="range" 
-                      min={80} 
-                      max={350} 
+                    <input
+                      type="range"
+                      min={80}
+                      max={350}
                       value={weightLbs}
                       onChange={(e) => setWeightLbs(Number(e.target.value))}
                       className="w-full accent-primary h-1.5 bg-muted rounded-lg cursor-pointer"
@@ -528,11 +524,11 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                       </label>
                       <span className="font-semibold text-xs text-muted-foreground">{waistIn} in</span>
                     </div>
-                    <input 
+                    <input
                       id={waistInInputId}
-                      type="number" 
-                      min={15} 
-                      max={75} 
+                      type="number"
+                      min={15}
+                      max={75}
                       value={waistIn}
                       onChange={(e) => setWaistIn(Number(e.target.value) || 0)}
                       placeholder="e.g. 32 in (optional)"
@@ -552,37 +548,37 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                 </p>
                 <div className="grid grid-cols-2 gap-2 pt-1 text-xs font-medium">
                   <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <input 
-                      type="checkbox" 
-                      checked={hasHypertension} 
-                      onChange={(e) => setHasHypertension(e.target.checked)} 
+                    <input
+                      type="checkbox"
+                      checked={hasHypertension}
+                      onChange={(e) => setHasHypertension(e.target.checked)}
                       className="rounded text-primary focus:ring-primary"
                     />
                     <span>Hypertension</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <input 
-                      type="checkbox" 
-                      checked={hasType2Diabetes} 
-                      onChange={(e) => setHasType2Diabetes(e.target.checked)} 
+                    <input
+                      type="checkbox"
+                      checked={hasType2Diabetes}
+                      onChange={(e) => setHasType2Diabetes(e.target.checked)}
                       className="rounded text-primary focus:ring-primary"
                     />
                     <span>Type 2 Diabetes</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <input 
-                      type="checkbox" 
-                      checked={hasHighCholesterol} 
-                      onChange={(e) => setHasHighCholesterol(e.target.checked)} 
+                    <input
+                      type="checkbox"
+                      checked={hasHighCholesterol}
+                      onChange={(e) => setHasHighCholesterol(e.target.checked)}
                       className="rounded text-primary focus:ring-primary"
                     />
                     <span>High Cholesterol</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <input 
-                      type="checkbox" 
-                      checked={hasSleepApnea} 
-                      onChange={(e) => setHasSleepApnea(e.target.checked)} 
+                    <input
+                      type="checkbox"
+                      checked={hasSleepApnea}
+                      onChange={(e) => setHasSleepApnea(e.target.checked)}
                       className="rounded text-primary focus:ring-primary"
                     />
                     <span>Sleep Apnea</span>
@@ -594,7 +590,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
             {/* Right Diagnostic Results Dashboard (7 Cols) */}
             <div className="lg:col-span-7 space-y-6">
-              
+
               {/* Primary BMI Scorecard */}
               <div className={`p-6 sm:p-8 rounded-3xl border ${classification.border} ${classification.bg} transition-all space-y-5 relative overflow-hidden`}>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -617,8 +613,8 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                       {classification.label}
                     </span>
                     <p className="text-xs text-muted-foreground">
-                      {isAthlete 
-                        ? '⚠️ Athletic note: High muscle mass may inflate BMI' 
+                      {isAthlete
+                        ? '⚠️ Athletic note: High muscle mass may inflate BMI'
                         : (useAsianCriteria ? 'WHO Asian Population Standard' : 'WHO Global Standard')}
                     </p>
                   </div>
@@ -628,7 +624,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                 <div className="space-y-2 pt-2">
                   <div className="relative h-4 rounded-full overflow-hidden bg-gradient-to-r from-sky-400 via-emerald-400 via-amber-400 via-orange-400 to-rose-600 shadow-inner">
                     {/* Live Indicator Needle */}
-                    <div 
+                    <div
                       className="absolute top-0 bottom-0 w-2.5 bg-foreground rounded-full shadow-lg border-2 border-background transform -translate-x-1/2 transition-all duration-300"
                       style={{ left: `${gaugePercent}%` }}
                     />
@@ -687,7 +683,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
               {/* Advanced Biometric Diagnostic Cards (3-Col Grid) */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                
+
                 {/* 1. BMI Prime */}
                 <div className="p-4 rounded-2xl border bg-card space-y-1">
                   <div className="flex items-center justify-between">
@@ -728,7 +724,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
               {/* 2026 Trend: Body Roundness Index (BRI) & GLP-1 Eligibility Panel */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
+
                 {/* BRI Card */}
                 <div className="p-5 rounded-2xl border bg-card space-y-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
@@ -741,10 +737,10 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                         <span className="text-xs text-muted-foreground">WHtR: {whtrValue}</span>
                       </div>
                       <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                        {briValue < 3.4 
-                          ? 'Low roundness (slim / minimal visceral abdominal fat).' 
-                          : briValue <= 5.5 
-                            ? 'Moderate roundness (healthy visceral distribution).' 
+                        {briValue < 3.4
+                          ? 'Low roundness (slim / minimal visceral abdominal fat).'
+                          : briValue <= 5.5
+                            ? 'Moderate roundness (healthy visceral distribution).'
                             : 'High roundness (elevated visceral fat & metabolic risk).'}
                       </p>
                     </div>
@@ -761,16 +757,15 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
                     <Pill size={14} /> GLP-1 Eligibility Screening
                   </span>
                   <div>
-                    <span className={`inline-block text-xs font-bold px-2.5 py-1 rounded-md mb-1 ${
-                      isGLP1Eligible ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/30' : 'bg-muted text-muted-foreground'
-                    }`}>
+                    <span className={`inline-block text-xs font-bold px-2.5 py-1 rounded-md mb-1 ${isGLP1Eligible ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/30' : 'bg-muted text-muted-foreground'
+                      }`}>
                       {isGLP1Eligible ? '✓ Meets FDA BMI Criteria' : 'Below Standard Weight Loss Cutoff'}
                     </span>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      {isGLP1Eligible 
-                        ? (bmi >= 30 
-                            ? 'Meets standard FDA threshold (BMI ≥ 30) for chronic weight management medications (Wegovy, Zepbound).' 
-                            : 'Meets comorbidity threshold (BMI ≥ 27 with diagnosed risk factor) for clinical evaluation.')
+                      {isGLP1Eligible
+                        ? (bmi >= 30
+                          ? 'Meets standard FDA threshold (BMI ≥ 30) for chronic weight management medications (Wegovy, Zepbound).'
+                          : 'Meets comorbidity threshold (BMI ≥ 27 with diagnosed risk factor) for clinical evaluation.')
                         : 'Standard FDA criteria requires BMI ≥ 30, or BMI ≥ 27 with an associated metabolic condition.'}
                     </p>
                     {isBariatricEligible && (
@@ -800,7 +795,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            
+
             {/* Table 1: Standard WHO Adult BMI */}
             <div className="border rounded-2xl overflow-hidden bg-card shadow-sm">
               <div className="px-5 py-4 border-b bg-muted/30">
@@ -865,7 +860,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
             {/* Table 2: WHO Asian Specific Cutoffs & Ponderal Index */}
             <div className="space-y-6">
-              
+
               <div className="border rounded-2xl overflow-hidden bg-card shadow-sm">
                 <div className="px-5 py-4 border-b bg-muted/30">
                   <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
@@ -946,7 +941,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
 
         {/* In-Depth Educational & Scientific Guide (E-E-A-T AdSense Compliance) */}
         <article className="prose prose-slate dark:prose-invert max-w-none space-y-8 border-t pt-10">
-          
+
           <div className="space-y-4">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
               Understanding Body Mass Index: Formulas, Clinical Uses &amp; Limitations
@@ -1008,7 +1003,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
             <p className="text-sm text-muted-foreground leading-relaxed">
               Depending on the measurement system utilized, Body Mass Index operates on standardized physical proportions:
             </p>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
               <div className="p-4 rounded-2xl bg-muted/40 border font-mono text-xs sm:text-sm space-y-2">
                 <span className="font-sans font-bold text-foreground block">Metric Formula (SI Units):</span>
@@ -1033,7 +1028,7 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              While BMI has served medicine for nearly two centuries, its inability to differentiate between visceral abdominal fat (fat surrounding vital organs) and subcutaneous peripheral fat represents a known clinical limitation. 
+              While BMI has served medicine for nearly two centuries, its inability to differentiate between visceral abdominal fat (fat surrounding vital organs) and subcutaneous peripheral fat represents a known clinical limitation.
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               In landmark epidemiological studies published in <em>JAMA Network Open</em>, researchers tracking over 33,000 adults demonstrated that the <strong>Body Roundness Index (BRI)</strong>—which quantifies how closely a human body approximates an ellipse by integrating waist circumference—is a far superior indicator of all-cause mortality, insulin resistance, and cardiovascular events. Combining BMI with BRI provides the most comprehensive, non-invasive metabolic snapshot available.
@@ -1057,8 +1052,8 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
             {faqs.map((faqItem, idx) => {
               const isOpen = activeFaq === idx;
               return (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="border rounded-2xl bg-card overflow-hidden transition-all shadow-sm"
                 >
                   <button

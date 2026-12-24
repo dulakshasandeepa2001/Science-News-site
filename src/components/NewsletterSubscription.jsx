@@ -84,11 +84,11 @@ export default function NewsletterSubscription({
             },
             body: JSON.stringify({
               access_key: NEWSLETTER_CONFIG.web3FormsAccessKey,
-              subject: `[Science News Alert] New Subscriber for Article Updates: ${cleanEmail}`,
+              subject: `[Calculator Alert] New Subscriber for Article Updates: ${cleanEmail}`,
               email: cleanEmail,
               message: `New reader subscribed to automated article updates!\n\nSubscriber Email: ${cleanEmail}\nSubscription Source: ${source}\nTimestamp: ${new Date().toISOString()}\n\nAdd this email to your Brevo contact list or automated RSS campaign.`,
               to_email: NEWSLETTER_CONFIG.ownerEmail,
-              from_name: 'Science News Alert System'
+              from_name: 'Calculator Alert System'
             })
           });
         } catch (web3Err) {

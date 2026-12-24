@@ -1,5 +1,5 @@
 /**
- * Science News Hub Automated Fast Indexing Suite
+ * Calculator Hub Automated Fast Indexing Suite
  * 
  * Supports:
  * 1. IndexNow API (Instant crawl notification for Bing, Yahoo, Yandex, Naver)
@@ -59,7 +59,7 @@ function base64UrlEncode(str) {
  */
 export async function submitIndexNow(urlList) {
   console.log(`\n📡 [IndexNow] Submitting ${urlList.length} URLs to IndexNow network (Bing, Yandex, Yahoo)...`);
-  
+
   const payload = JSON.stringify({
     host: HOST,
     key: INDEXNOW_KEY,
@@ -161,7 +161,7 @@ export async function submitGoogleIndexing(urlList) {
   let saPath = possiblePaths.find(p => fs.existsSync(p));
 
   if (!saPath) {
-    console.log(`ℹ️ [Google Indexing API] No "service-account.json" found in Science News root.`);
+    console.log(`ℹ️ [Google Indexing API] No "service-account.json" found in Calculator root.`);
     console.log(`   To activate automated 1-hour Google Indexing:`);
     console.log(`   1. Open Google Cloud Console (https://console.cloud.google.com/)`);
     console.log(`   2. Enable "Web Search Indexing API"`);
@@ -243,7 +243,7 @@ export async function pingSitemaps() {
  */
 async function main() {
   console.log(`=======================================================`);
-  console.log(`🚀 Science News Hub Automated Search Indexing Suite`);
+  console.log(`🚀 Calculator Hub Automated Search Indexing Suite`);
   console.log(`=======================================================`);
 
   const args = process.argv.slice(2);
@@ -279,7 +279,7 @@ async function main() {
   // 3. Ping Sitemaps
   await pingSitemaps();
 
-  console.log(`\n🎉 Science News Hub fast indexing pipeline completed!`);
+  console.log(`\n🎉 Calculator Hub fast indexing pipeline completed!`);
 }
 
 main();

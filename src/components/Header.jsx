@@ -1,60 +1,25 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button.jsx';
-import { 
-  Search, 
-  Menu, 
-  X, 
-  Beaker, 
-  Sparkles, 
-  BookOpen, 
-  Compass, 
-  ChevronRight, 
-  ChevronDown, 
-  Activity, 
-  Scale 
+import {
+  Menu,
+  X,
+  Beaker,
+  Sparkles,
+  ChevronRight,
+  Activity,
+  Scale,
+  Droplets,
+  Info,
+  Mail,
 } from 'lucide-react';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isHealthToolsOpen, setIsHealthToolsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const navigate = useNavigate();
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/category/${encodeURIComponent(searchQuery.trim().toLowerCase())}`);
-      setIsSearchOpen(false);
-      setIsMobileMenuOpen(false);
-      setSearchQuery('');
-    }
-  };
-
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Space & Physics', path: '/category/space' },
-    { name: 'Health & Medicine', path: '/category/health' },
-    { name: 'Technology', path: '/category/technology' },
-    { name: 'Blog', path: '/blog' },
-    { name: 'About Us', path: '/about' },
-    { name: 'Contact', path: '/contact' },
-  ];
-
-  const categoryLinks = [
-    { name: 'Space', path: '/category/space', color: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20' },
-    { name: 'Physics', path: '/category/physics', color: 'bg-purple-500/10 text-purple-500 border-purple-500/20' },
-    { name: 'Technology', path: '/category/technology', color: 'bg-blue-500/10 text-blue-500 border-blue-500/20' },
-    { name: 'Health', path: '/category/health', color: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' },
-    { name: 'Environment', path: '/category/environment', color: 'bg-green-500/10 text-green-500 border-green-500/20' },
-    { name: 'Biology', path: '/category/biology', color: 'bg-teal-500/10 text-teal-500 border-teal-500/20' },
-  ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/80 shadow-sm transition-all duration-300">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        
         {/* Brand Logo & Name */}
         <div className="flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 group">
@@ -62,84 +27,66 @@ const Header = () => {
               <Beaker className="h-6 w-6 text-primary group-hover:scale-110 transition-transform duration-300" />
             </div>
             <span className="text-xl md:text-2xl font-extrabold bg-gradient-to-r from-primary via-primary/80 to-secondary bg-clip-text text-transparent tracking-tight">
-              Science News
+              Calculator
             </span>
           </Link>
         </div>
-        
+
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6">
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
           >
             Home
           </Link>
 
-          <Link 
-            to="/category/space" 
-            className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
-          >
-            Space &amp; Physics
-          </Link>
-
-          <Link 
-            to="/category/health" 
-            className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
-          >
-            Health &amp; Medicine
-          </Link>
-
-          {/* Health Tools Hub Page Direct Navigation Link */}
-          <Link 
-            to="/health-tools" 
+          <Link
+            to="/period-calculator"
             className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
           >
-            <Activity className="h-4 w-4 text-emerald-500" />
+            <Droplets className="h-4 w-4 text-rose-500" />
+            <span>Period Calculator</span>
+          </Link>
+
+          <Link
+            to="/bmi-calculator"
+            className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+          >
+            <Scale className="h-4 w-4 text-emerald-500" />
+            <span>BMI &amp; BRI Calculator</span>
+          </Link>
+
+          <Link
+            to="/health-tools"
+            className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+          >
+            <Activity className="h-4 w-4 text-primary" />
             <span>Health Tools</span>
           </Link>
 
-          <Link 
-            to="/category/technology" 
-            className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
-          >
-            Technology
-          </Link>
-
-          <Link 
-            to="/blog" 
-            className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
-          >
-            Blog
-          </Link>
-
-          <Link 
-            to="/about" 
+          <Link
+            to="/about"
             className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
           >
             About Us
           </Link>
+
+          <Link
+            to="/contact"
+            className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+          >
+            Contact Us
+          </Link>
         </nav>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2">
-          {/* Search Toggle */}
-          <Button 
-            variant="ghost" 
+        {/* Mobile Menu Hamburger Toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Button
+            variant="ghost"
             size="icon"
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
-            className="rounded-full hover:bg-muted"
-            aria-label="Search articles"
-          >
-            <Search className="h-5 w-5 text-muted-foreground" />
-          </Button>
-
-          {/* Mobile Menu Hamburger Toggle */}
-          <Button 
-            variant="ghost" 
-            size="icon" 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden rounded-full hover:bg-muted"
+            className="rounded-full hover:bg-muted"
             aria-label="Toggle Navigation Menu"
           >
             {isMobileMenuOpen ? (
@@ -151,65 +98,14 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Expandable Mobile Search Bar */}
-      {isSearchOpen && (
-        <div className="border-b bg-card/95 p-4 animate-in slide-in-from-top-2 duration-200">
-          <form onSubmit={handleSearchSubmit} className="container mx-auto max-w-2xl flex gap-2">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Search topics (e.g. Space, Physics, AI)..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-sm border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
-                autoFocus
-              />
-            </div>
-            <Button type="submit" size="sm" className="px-5 font-medium">Search</Button>
-          </form>
-        </div>
-      )}
-
       {/* Interactive Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
         <div className="lg:hidden border-b bg-background/98 backdrop-blur-xl animate-in slide-in-from-top-4 duration-300 shadow-2xl overflow-y-auto max-h-[calc(100vh-4rem)]">
           <div className="container mx-auto px-4 py-6 space-y-6">
-            
-            {/* Quick Links */}
-            <div className="space-y-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-3">Navigation</span>
-              <div className="grid gap-1 pt-2">
-                <Link
-                  to="/"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-semibold text-foreground hover:bg-muted transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <Sparkles className="h-5 w-5 text-primary" />
-                    <span>Home & Featured</span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </Link>
-
-                <Link
-                  to="/blog"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-semibold text-foreground hover:bg-muted transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <BookOpen className="h-5 w-5 text-secondary" />
-                    <span>Science Blog</span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </Link>
-              </div>
-            </div>
-
             {/* Health Tools Section */}
-            <div className="space-y-2 pt-2 border-t">
+            <div className="space-y-2">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-3 flex items-center gap-1.5">
-                <Activity className="h-3.5 w-3.5 text-emerald-500" /> Clinical &amp; Health Tools
+                <Activity className="h-3.5 w-3.5 text-emerald-500" /> Clinical &amp; Health Calculators
               </span>
               <div className="grid gap-1.5 pt-1">
                 <Link
@@ -219,14 +115,11 @@ const Header = () => {
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="p-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">
-                      <Sparkles className="h-4 w-4" />
+                      <Droplets className="h-4 w-4" />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="text-foreground">Period &amp; Ovulation Calculator</span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-400">
-                          New
-                        </span>
                       </div>
                       <p className="text-[11px] text-muted-foreground font-normal">
                         Track cycle dates, fertile window &amp; ovulation
@@ -247,7 +140,7 @@ const Header = () => {
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-foreground">BMI &amp; BRI Calculator</span>
+                        <span className="text-foreground">Smart BMI &amp; BRI Calculator</span>
                       </div>
                       <p className="text-[11px] text-muted-foreground font-normal">
                         BMI, BRI, Ponderal &amp; GLP-1 Eligibility
@@ -259,31 +152,68 @@ const Header = () => {
               </div>
             </div>
 
-            {/* Categories Section */}
-            <div className="space-y-3 pt-2 border-t">
-              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-3 flex items-center gap-1.5">
-                <Compass className="h-3.5 w-3.5 text-primary" /> Explore Categories
-              </span>
-              <div className="grid grid-cols-2 gap-2">
-                {categoryLinks.map((cat) => (
-                  <Link
-                    key={cat.path}
-                    to={cat.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`px-3 py-2.5 rounded-xl border text-sm font-semibold flex items-center justify-between ${cat.color} transition-all active:scale-95`}
-                  >
-                    <span>{cat.name}</span>
-                    <ChevronRight className="h-3.5 w-3.5 opacity-70" />
-                  </Link>
-                ))}
+            {/* Quick Links */}
+            <div className="space-y-1 pt-2 border-t">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-3">Navigation</span>
+              <div className="grid gap-1 pt-2">
+                <Link
+                  to="/"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-semibold text-foreground hover:bg-muted transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                    <span>Home</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
+
+                <Link
+                  to="/health-tools"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-semibold text-foreground hover:bg-muted transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Activity className="h-5 w-5 text-emerald-500" />
+                    <span>Health Tools Directory</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
+
+                <Link
+                  to="/about"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-semibold text-foreground hover:bg-muted transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary" />
+                    <span>About Us</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
+
+                <Link
+                  to="/contact"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-semibold text-foreground hover:bg-muted transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-5 w-5 text-primary" />
+                    <span>Contact Us</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
               </div>
             </div>
 
             {/* Mobile Footer CTA */}
-            <div className="pt-4 border-t text-center text-xs text-muted-foreground">
-              <p>Daily Science News • Updated Daily</p>
+            <div className="pt-4 border-t flex flex-wrap justify-center gap-3 text-xs text-muted-foreground">
+              <Link to="/privacy-policy" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-foreground">Privacy Policy</Link>
+              <span>•</span>
+              <Link to="/terms" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-foreground">Terms</Link>
+              <span>•</span>
+              <Link to="/disclaimer" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-foreground">Disclaimer</Link>
             </div>
-
           </div>
         </div>
       )}

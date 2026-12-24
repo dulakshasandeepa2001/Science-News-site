@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import SEOHead from './SEOHead.jsx';
-import { 
-  Scale, 
-  Activity, 
-  ArrowRight, 
-  ShieldCheck, 
-  CheckCircle2, 
+import {
+  Scale,
+  Activity,
+  ArrowRight,
+  ShieldCheck,
+  CheckCircle2,
   Sparkles,
   Droplets,
   Calendar
@@ -59,17 +59,17 @@ export default function HealthToolsHubPage() {
     "@type": "CollectionPage",
     "name": "Scientific Health & Clinical Tools Directory",
     "url": "https://sciencenewshub.click/health-tools",
-    "description": "Evidence-based clinical health calculators and body mass index tools published by Daily Science News.",
+    "description": "Evidence-based clinical health calculators and body mass index tools published by Daily Calculator.",
     "publisher": {
       "@type": "Organization",
-      "name": "Daily Science News",
+      "name": "Daily Calculator",
       "url": "https://sciencenewshub.click"
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
-      <SEOHead 
+      <SEOHead
         title="Health Tools Directory - Interactive Scientific & Clinical Calculators"
         description="Explore free, peer-reviewed health calculators including our 2026 Smart BMI & Body Roundness Index (BRI) Calculator, metabolic screening tools, and clinical assessment utilities."
         keywords="health tools, clinical calculators, bmi calculator, body roundness index calculator, bri calculator, health utilities, medical calculators, science tools"
@@ -81,17 +81,17 @@ export default function HealthToolsHubPage() {
       <Header />
 
       <main className="flex-1 container mx-auto px-4 py-8 md:py-14 max-w-5xl space-y-10">
-        
+
         {/* Hub Hero Header */}
         <section className="text-center max-w-2xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold tracking-wide uppercase">
             <Activity size={14} /> Clinical Utilities &amp; Health Directory
           </div>
-          
+
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
             Interactive Health &amp; Science Tools
           </h1>
-          
+
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
             Select an interactive clinical tool below to calculate personalized biometric data, analyze body composition markers, and evaluate medical health thresholds based on WHO and CDC standards.
           </p>
@@ -104,8 +104,8 @@ export default function HealthToolsHubPage() {
             const isLive = tool.status === 'active';
 
             return (
-              <div 
-                key={tool.id} 
+              <div
+                key={tool.id}
                 className="flex flex-col justify-between p-6 sm:p-8 rounded-3xl border border-emerald-500/30 bg-card shadow-sm hover:shadow-xl hover:border-emerald-500/60 transition-all duration-300 group relative overflow-hidden"
               >
                 {/* Top Header & Icon */}
@@ -114,7 +114,7 @@ export default function HealthToolsHubPage() {
                     <div className={`p-4 rounded-2xl border transition-colors ${tool.color}`}>
                       <IconComponent className="h-7 w-7" />
                     </div>
-                    
+
                     <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
                       <Sparkles size={12} />
                       {tool.badge}
@@ -167,9 +167,9 @@ export default function HealthToolsHubPage() {
           <div className="flex items-center gap-2 text-primary font-bold text-sm">
             <ShieldCheck size={18} /> Evidence-Based Methodology &amp; Clinical Sources
           </div>
-          
+
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            All calculations and screening algorithms deployed in the Daily Science News Health Tools directory are constructed in strict alignment with peer-reviewed medical literature, including clinical guidance from the <strong>World Health Organization (WHO)</strong>, the <strong>Centers for Disease Control and Prevention (CDC)</strong>, the <strong>National Institutes of Health (NIH)</strong>, and published findings in <em>JAMA Network Open</em>.
+            All calculations and screening algorithms deployed in the Daily Calculator Health Tools directory are constructed in strict alignment with peer-reviewed medical literature, including clinical guidance from the <strong>World Health Organization (WHO)</strong>, the <strong>Centers for Disease Control and Prevention (CDC)</strong>, the <strong>National Institutes of Health (NIH)</strong>, and published findings in <em>JAMA Network Open</em>.
           </p>
 
           <div className="flex flex-wrap gap-4 text-xs font-semibold text-muted-foreground pt-1">

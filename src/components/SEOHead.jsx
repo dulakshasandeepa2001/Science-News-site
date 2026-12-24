@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const DEFAULT_SITE_NAME = 'Daily Science News';
+const DEFAULT_SITE_NAME = 'Daily Calculator';
 const DEFAULT_DOMAIN = 'https://sciencenewshub.click';
 const DEFAULT_FALLBACK_IMAGE = 'https://sciencenewshub.click/assets/lab.jpg';
 
@@ -13,7 +13,7 @@ export default function SEOHead({
   ogImage = DEFAULT_FALLBACK_IMAGE,
   publishedTime,
   modifiedTime,
-  author = 'Daily Science News',
+  author = 'Daily Calculator',
   category,
   schema,
   faq,
@@ -21,9 +21,9 @@ export default function SEOHead({
 }) {
   useEffect(() => {
     // 1. Update Title
-    const fullTitle = title 
+    const fullTitle = title
       ? (title.includes(DEFAULT_SITE_NAME) ? title : `${title} - ${DEFAULT_SITE_NAME}`)
-      : 'Daily Science News - Latest Scientific Discoveries & Insights';
+      : 'Daily Calculator - Latest Scientific Discoveries & Insights';
     document.title = fullTitle;
 
     // Helper function to update or create a meta tag
@@ -61,15 +61,15 @@ export default function SEOHead({
         return (lastSpace > 60 ? truncated.substring(0, lastSpace) : truncated) + '...';
       }
       if (clean.length < 25) {
-        return `${clean} - Daily Science News provides verified scientific research, space, physics, and medical breakthroughs.`;
+        return `${clean} - Daily Calculator provides verified scientific research, space, physics, and medical breakthroughs.`;
       }
       return clean;
     };
 
     // 2. Base SEO Meta Tags (Google Discover & Google News Compliant)
     const metaDesc = formatMetaDescription(description);
-    const metaKeys = keywords || 'science news, scientific discoveries, space research, astronomy, physics, technology, health';
-    
+    const metaKeys = keywords || 'Calculator, scientific discoveries, space research, astronomy, physics, technology, health';
+
     // Normalize current URL to always use canonical apex domain (no www, no hash)
     let currentUrl = canonicalUrl;
     if (!currentUrl && typeof window !== 'undefined') {
@@ -81,10 +81,10 @@ export default function SEOHead({
 
     setMetaTag('meta[name="description"]', 'name', 'description', metaDesc);
     setMetaTag('meta[name="keywords"]', 'name', 'keywords', metaKeys);
-    
+
     // Google Discover & Robots Directives
-    const robotsContent = noindex 
-      ? 'noindex, follow' 
+    const robotsContent = noindex
+      ? 'noindex, follow'
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     setMetaTag('meta[name="robots"]', 'name', 'robots', robotsContent);
     setMetaTag('meta[name="googlebot"]', 'name', 'googlebot', robotsContent);
@@ -103,7 +103,7 @@ export default function SEOHead({
       setMetaTag('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', imageUrl);
       setMetaTag('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
       setMetaTag('meta[property="og:image:height"]', 'property', 'og:image:height', '675');
-      setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', title || 'Daily Science News');
+      setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', title || 'Daily Calculator');
     }
 
     // 4. Twitter Card Tags (Large Image Card)
@@ -114,7 +114,7 @@ export default function SEOHead({
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', metaDesc);
     if (imageUrl) {
       setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl);
-      setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', title || 'Daily Science News');
+      setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', title || 'Daily Calculator');
     }
 
     // 5. Article-Specific Meta Tags
@@ -123,7 +123,7 @@ export default function SEOHead({
       const modIso = modifiedTime ? new Date(modifiedTime).toISOString() : pubIso;
       setMetaTag('meta[property="article:published_time"]', 'property', 'article:published_time', pubIso);
       setMetaTag('meta[property="article:modified_time"]', 'property', 'article:modified_time', modIso);
-      setMetaTag('meta[property="article:author"]', 'property', 'article:author', author || 'Daily Science News');
+      setMetaTag('meta[property="article:author"]', 'property', 'article:author', author || 'Daily Calculator');
       setMetaTag('meta[property="article:section"]', 'property', 'article:section', category || 'Science');
       setMetaTag('meta[property="article:publisher"]', 'property', 'article:publisher', DEFAULT_DOMAIN);
     }
@@ -143,7 +143,7 @@ export default function SEOHead({
       if (ogType === 'article') {
         const pubIso = publishedTime ? new Date(publishedTime).toISOString() : new Date().toISOString();
         const modIso = modifiedTime ? new Date(modifiedTime).toISOString() : pubIso;
-        
+
         schemaData = {
           "@context": "https://schema.org",
           "@type": "NewsArticle",
@@ -167,7 +167,7 @@ export default function SEOHead({
           "dateModified": modIso,
           "author": [{
             "@type": "Person",
-            "name": author || "Science News Editorial Staff",
+            "name": author || "Calculator Editorial Staff",
             "jobTitle": "Science Journalist",
             "url": `${DEFAULT_DOMAIN}/about`
           }],

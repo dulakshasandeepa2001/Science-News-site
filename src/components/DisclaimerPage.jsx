@@ -6,17 +6,17 @@ import { AlertCircle, FileText, HeartPulse, ExternalLink, HelpCircle, ShieldChec
 export default function DisclaimerPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEOHead 
-        title="Disclaimer - Daily Science News"
-        description="Official Disclaimer for Daily Science News covering scientific reporting, health and medical information, external citations, and editorial standards."
-        keywords="disclaimer, Daily Science News, medical disclaimer, scientific reporting disclaimer, editorial policy"
+      <SEOHead
+        title="Disclaimer - Daily Calculator"
+        description="Official Disclaimer for Daily Calculator covering scientific reporting, health and medical information, external citations, and editorial standards."
+        keywords="disclaimer, Daily Calculator, medical disclaimer, scientific reporting disclaimer, editorial policy"
         canonicalUrl="https://sciencenewshub.click/disclaimer"
         ogType="website"
       />
       <Header />
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl space-y-10">
-        
+
         {/* Header */}
         <div className="space-y-4 border-b pb-8">
           <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider">
@@ -27,13 +27,13 @@ export default function DisclaimerPage() {
         </div>
 
         <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-muted-foreground text-sm md:text-base leading-relaxed">
-          
+
           <section className="space-y-3 bg-card border p-6 rounded-2xl">
             <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
               <FileText className="text-primary" size={20} /> 1. General Informational Purpose
             </h2>
             <p>
-              The information provided by <strong>Daily Science News</strong> (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) on <a href="https://sciencenewshub.click" className="text-primary hover:underline">https://sciencenewshub.click</a> (the &quot;Site&quot;) is for general informational, educational, and journalistic purposes only. All information on the Site is provided in good faith, summarizing peer-reviewed research papers, space agency press releases, and scientific journals.
+              The information provided by <strong>Daily Calculator</strong> (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) on <a href="https://sciencenewshub.click" className="text-primary hover:underline">https://sciencenewshub.click</a> (the &quot;Site&quot;) is for general informational, educational, and journalistic purposes only. All information on the Site is provided in good faith, summarizing peer-reviewed research papers, space agency press releases, and scientific journals.
             </p>
             <p>
               While we strive to keep information accurate and up to date, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any scientific claim or data presented on the Site.
@@ -48,7 +48,7 @@ export default function DisclaimerPage() {
               The Site contains articles covering medical research, pharmaceutical developments, neuroscience, genetics, and health technologies. <strong>This content is strictly for journalistic and educational purposes and DOES NOT constitute professional medical advice, diagnosis, or treatment.</strong>
             </p>
             <p>
-              Never disregard professional medical advice or delay in seeking it because of something you have read on Daily Science News. Always consult a qualified healthcare provider with any questions you may have regarding a medical condition or treatment plan.
+              Never disregard professional medical advice or delay in seeking it because of something you have read on Daily Calculator. Always consult a qualified healthcare provider with any questions you may have regarding a medical condition or treatment plan.
             </p>
           </section>
 
@@ -66,7 +66,7 @@ export default function DisclaimerPage() {
               <ShieldCheck className="text-primary" size={20} /> 4. Advertising &amp; Google AdSense Disclosure
             </h2>
             <p>
-              Daily Science News participates in advertising networks, including <strong>Google AdSense</strong>. Third-party advertisers may display contextual advertisements on our pages. The presence of an advertisement on our Site does not constitute an endorsement, guarantee, or recommendation of any product, service, or business advertised.
+              Daily Calculator participates in advertising networks, including <strong>Google AdSense</strong>. Third-party advertisers may display contextual advertisements on our pages. The presence of an advertisement on our Site does not constitute an endorsement, guarantee, or recommendation of any product, service, or business advertised.
             </p>
           </section>
 

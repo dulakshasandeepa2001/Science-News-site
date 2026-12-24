@@ -3,30 +3,30 @@ import { Link } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import SEOHead from './SEOHead.jsx';
-import { 
-  Calendar as CalendarIcon, 
-  Clock, 
-  Heart, 
-  Sparkles, 
-  Droplets, 
-  AlertCircle, 
-  CheckCircle2, 
-  Info, 
-  ChevronLeft, 
-  ChevronRight, 
-  Copy, 
-  Check, 
-  Download, 
-  Share2, 
-  Flame, 
-  Activity, 
-  ShieldCheck, 
-  Pill, 
-  Coffee, 
-  HelpCircle, 
-  RefreshCw, 
-  FileText, 
-  ChevronDown, 
+import {
+  Calendar as CalendarIcon,
+  Clock,
+  Heart,
+  Sparkles,
+  Droplets,
+  AlertCircle,
+  CheckCircle2,
+  Info,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Check,
+  Download,
+  Share2,
+  Flame,
+  Activity,
+  ShieldCheck,
+  Pill,
+  Coffee,
+  HelpCircle,
+  RefreshCw,
+  FileText,
+  ChevronDown,
   ChevronUp,
   Save,
   Lock,
@@ -102,7 +102,7 @@ export default function PeriodCalculatorPage() {
   const [lutealPhase, setLutealPhase] = useState(() => {
     return initialSaved?.lutealPhase ? Number(initialSaved.lutealPhase) : 14;
   });
-  
+
   const [hasSavedProfile, setHasSavedProfile] = useState(() => !!initialSaved);
   const [savedAtTimestamp, setSavedAtTimestamp] = useState(() => initialSaved?.savedAt || null);
   const [justSavedNotice, setJustSavedNotice] = useState(false);
@@ -121,13 +121,13 @@ export default function PeriodCalculatorPage() {
           savedAt: now
         };
         const serialized = JSON.stringify(payload);
-        
+
         // 1. Save to localStorage
         localStorage.setItem(STORAGE_KEY, serialized);
-        
+
         // 2. Save to persistent 365-day cookie
         setPersistentCookie(COOKIE_NAME, serialized, 365);
-        
+
         setHasSavedProfile(true);
         setSavedAtTimestamp(now);
         setJustSavedNotice(true);
@@ -152,7 +152,7 @@ export default function PeriodCalculatorPage() {
         localStorage.removeItem(STORAGE_KEY);
         setPersistentCookie(COOKIE_NAME, '', -1);
       }
-    } catch (e) {}
+    } catch (e) { }
     setHasSavedProfile(false);
     setSavedAtTimestamp(null);
     setLastPeriodDate(getInitialDateString());
@@ -369,7 +369,7 @@ export default function PeriodCalculatorPage() {
   };
 
   const copySummary = () => {
-    const text = `🌸 My Menstrual Cycle & Ovulation Forecast (Daily Science News)
+    const text = `🌸 My Menstrual Cycle & Ovulation Forecast (Daily Calculator)
 Next Expected Period: ${cycleData.upcomingPeriod.cycleStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} (${cycleData.daysUntilNextPeriod} days away)
 Estimated Ovulation: ${cycleData.currentCycle.ovulationDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
 Fertile Window: ${cycleData.currentCycle.fertileStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - ${cycleData.currentCycle.fertileEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
@@ -412,7 +412,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
         ],
         "author": {
           "@type": "Organization",
-          "name": "Daily Science News Medical Editorial Board",
+          "name": "Daily Calculator Medical Editorial Board",
           "url": "https://sciencenewshub.click"
         }
       },
@@ -458,7 +458,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
-      <SEOHead 
+      <SEOHead
         title="Period Calculator & Ovulation Calendar - Scientific Cycle & Fertility Tracker"
         description="Calculate future period days, peak ovulation date, and fertile windows with our interactive 2026 calendar. Includes evidence-based menstrual cramp (dysmenorrhea) relief and clinical guides."
         keywords="period calculator, menses calculator, ovulation calculator, menstrual cycle tracker, fertile window calculator, period pain relief, dysmenorrhea treatment, next period date"
@@ -470,7 +470,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
       <Header />
 
       <main className="flex-1 container mx-auto px-4 py-8 md:py-12 max-w-5xl space-y-12">
-        
+
         {/* ======================================================== */}
         {/* HERO TITLE SECTION */}
         {/* ======================================================== */}
@@ -478,11 +478,11 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold tracking-wide uppercase border border-rose-500/20">
             <Droplets size={14} /> 2026 Interactive Clinical Utility
           </div>
-          
+
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
             Period &amp; Ovulation Calculator
           </h1>
-          
+
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
             Estimate future menstrual cycle dates, peak ovulation days, and fertile windows using clinical reproductive medicine algorithms and ACOG-standard cycle modeling.
           </p>
@@ -492,7 +492,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
         {/* MAIN CALCULATOR & CALENDAR CONTAINER */}
         {/* ======================================================== */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* LEFT COLUMN: Input Configuration Card (4 Cols on LG) */}
           <section className="lg:col-span-5 bg-card border rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
             {/* Header with Title and Reset */}
@@ -564,8 +564,8 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
                 <span className="text-xs text-muted-foreground font-normal">Day 1 of bleeding</span>
               </label>
 
-              <input 
-                type="date" 
+              <input
+                type="date"
                 value={lastPeriodDate}
                 onChange={(e) => setLastPeriodDate(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border bg-background text-foreground text-sm font-medium focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 transition-all outline-none"
@@ -623,7 +623,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
                 </span>
               </div>
 
-              <input 
+              <input
                 type="range"
                 min="1"
                 max="10"
@@ -651,7 +651,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
                 </span>
               </div>
 
-              <input 
+              <input
                 type="range"
                 min="21"
                 max="45"
@@ -668,11 +668,10 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
                     key={len}
                     type="button"
                     onClick={() => setCycleLength(len)}
-                    className={`py-1 text-xs rounded-lg font-medium transition-all ${
-                      cycleLength === len 
-                        ? 'bg-amber-500 text-white shadow-sm' 
+                    className={`py-1 text-xs rounded-lg font-medium transition-all ${cycleLength === len
+                        ? 'bg-amber-500 text-white shadow-sm'
                         : 'bg-muted/70 hover:bg-muted text-muted-foreground'
-                    }`}
+                      }`}
                   >
                     {len} d
                   </button>
@@ -709,7 +708,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
                     <span>Luteal Phase Duration:</span>
                     <span className="text-primary font-bold">{lutealPhase} days</span>
                   </div>
-                  <input 
+                  <input
                     type="range"
                     min="10"
                     max="16"
@@ -748,10 +747,10 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
 
           {/* RIGHT COLUMN: Interactive Calendar & Forecast Dashboard (7 Cols on LG) */}
           <section className="lg:col-span-7 space-y-6">
-            
+
             {/* KPI Summary Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              
+
               {/* Card 1: Next Period */}
               <div className="p-4 rounded-2xl bg-card border shadow-sm space-y-1 relative overflow-hidden">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-rose-500">
@@ -820,22 +819,20 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
                 <button
                   type="button"
                   onClick={() => setActiveTab('calendar')}
-                  className={`pb-3 px-3 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-1.5 ${
-                    activeTab === 'calendar' 
-                      ? 'border-primary text-primary' 
+                  className={`pb-3 px-3 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-1.5 ${activeTab === 'calendar'
+                      ? 'border-primary text-primary'
                       : 'border-transparent text-muted-foreground hover:text-foreground'
-                  }`}
+                    }`}
                 >
                   <CalendarIcon size={15} /> Calendar View
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('schedule')}
-                  className={`pb-3 px-3 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-1.5 ${
-                    activeTab === 'schedule' 
-                      ? 'border-primary text-primary' 
+                  className={`pb-3 px-3 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-1.5 ${activeTab === 'schedule'
+                      ? 'border-primary text-primary'
                       : 'border-transparent text-muted-foreground hover:text-foreground'
-                  }`}
+                    }`}
                 >
                   <Clock size={15} /> 6-Month Forecast
                 </button>
@@ -857,7 +854,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
             {/* ==================================================== */}
             {activeTab === 'calendar' && (
               <div className="bg-card border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                
+
                 {/* Calendar Legend Bar (Matches user's screenshot) */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b text-xs">
                   <div className="flex items-center gap-4">
@@ -958,9 +955,8 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
                     return (
                       <div
                         key={day.dayNum}
-                        className={`h-14 sm:h-16 rounded-2xl p-1.5 flex flex-col justify-between transition-all relative ${cellBg} ${
-                          day.isToday ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''
-                        }`}
+                        className={`h-14 sm:h-16 rounded-2xl p-1.5 flex flex-col justify-between transition-all relative ${cellBg} ${day.isToday ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''
+                          }`}
                       >
                         <div className="flex items-start justify-between">
                           <span className={`text-xs sm:text-sm ${dayColor}`}>
@@ -1066,7 +1062,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
         {/* COMPREHENSIVE MEDICAL & CLINICAL SEO KNOWLEDGE BASE */}
         {/* ======================================================== */}
         <section className="space-y-12 border-t pt-12">
-          
+
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
               <ShieldCheck size={14} /> Clinical Review &amp; Educational Guide
@@ -1098,8 +1094,8 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
             {/* EMBEDDED IMAGE 1 */}
             <div className="space-y-3">
               <div className="rounded-2xl overflow-hidden border shadow-md bg-muted">
-                <img 
-                  src="/assets/images/menstrual-cycle-phases-ovulation-chart.jpg" 
+                <img
+                  src="/assets/images/menstrual-cycle-phases-ovulation-chart.jpg"
                   alt="Medical Infographic of Menstrual Cycle Phases showing Hormonal Changes, Ovarian Cycle, and Uterine Endometrium Changes"
                   className="w-full h-auto object-cover"
                   loading="lazy"
@@ -1173,8 +1169,8 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
             {/* EMBEDDED IMAGE 2 */}
             <div className="space-y-3">
               <div className="rounded-2xl overflow-hidden border shadow-md bg-muted">
-                <img 
-                  src="/assets/images/period-pain-relief-treatments-guide.jpg" 
+                <img
+                  src="/assets/images/period-pain-relief-treatments-guide.jpg"
                   alt="Infographic of Period Pain Dysmenorrhea Relief: Heat Therapy, Over-the-counter NSAIDs, Gentle Movement and Yoga, Anti-inflammatory Nutrition and Herbal Teas"
                   className="w-full h-auto object-cover"
                   loading="lazy"
@@ -1187,7 +1183,7 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
 
             {/* 4 Treatment Pillars in Depth */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              
+
               {/* Pillar 1: NSAIDs */}
               <div className="p-6 rounded-2xl bg-muted/30 border space-y-3">
                 <div className="flex items-center gap-2 text-rose-500 font-bold text-base">
@@ -1269,8 +1265,8 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
             {/* EMBEDDED IMAGE 3 */}
             <div className="space-y-3">
               <div className="rounded-2xl overflow-hidden border shadow-md bg-muted">
-                <img 
-                  src="/assets/images/fertile-window-ovulation-calendar-conception.jpg" 
+                <img
+                  src="/assets/images/fertile-window-ovulation-calendar-conception.jpg"
                   alt="Educational Medical Infographic of Fertile Window and Ovulation Day showing 5-day sperm viability, ovulation peak, and conception probability curve"
                   className="w-full h-auto object-cover"
                   loading="lazy"

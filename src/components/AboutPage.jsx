@@ -1,19 +1,19 @@
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import SEOHead from './SEOHead.jsx';
-import { 
-  Beaker, 
-  Sparkles, 
-  Award, 
-  ShieldCheck, 
-  HeartHandshake, 
-  Rocket, 
-  Globe, 
-  Mail, 
-  FileCheck2, 
-  RefreshCw, 
-  Scale, 
-  Cpu 
+import {
+  Beaker,
+  Sparkles,
+  Award,
+  ShieldCheck,
+  HeartHandshake,
+  Rocket,
+  Globe,
+  Mail,
+  FileCheck2,
+  RefreshCw,
+  Scale,
+  Cpu
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -22,10 +22,10 @@ const DULAKSHA_PROFILE_IMG = "https://aboutmedulaksha.netlify.app/assets/profile
 export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEOHead 
-        title="About Us & Editorial Standards - Daily Science News"
-        description="Learn about Daily Science News, our editorial methodology, peer-reviewed fact-checking protocols, corrections policy, and founder Dulaksha Sandeepa."
-        keywords="about daily science news, Dulaksha Sandeepa, scientific journalism, editorial standards, corrections policy, peer reviewed science"
+      <SEOHead
+        title="About Us & Editorial Standards - Daily Calculator"
+        description="Learn about Daily Calculator, our editorial methodology, peer-reviewed fact-checking protocols, corrections policy, and founder Dulaksha Sandeepa."
+        keywords="about daily Calculator, Dulaksha Sandeepa, scientific journalism, editorial standards, corrections policy, peer reviewed science"
         canonicalUrl="https://sciencenewshub.click/about"
         ogType="website"
       />
@@ -42,13 +42,13 @@ export default function AboutPage() {
               About Us &amp; Editorial Standards
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Daily Science News is an independent digital publication dedicated to explaining verified breakthroughs in space exploration, astrophysics, particle physics, medicine, and planetary climate.
+              Daily Calculator is an independent digital publication dedicated to explaining verified breakthroughs in space exploration, astrophysics, particle physics, medicine, and planetary climate.
             </p>
           </div>
         </section>
 
         <div className="container mx-auto px-4 py-16 max-w-4xl space-y-16">
-          
+
           {/* Founder Section */}
           <section className="bg-card border rounded-3xl p-8 md:p-12 shadow-sm space-y-8 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-8 opacity-5">
@@ -58,9 +58,9 @@ export default function AboutPage() {
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 relative z-10">
               <div className="relative shrink-0">
                 <div className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl bg-muted">
-                  <img 
-                    src={DULAKSHA_PROFILE_IMG} 
-                    alt="Dulaksha Sandeepa - Founder & Chief Editor" 
+                  <img
+                    src={DULAKSHA_PROFILE_IMG}
+                    alt="Dulaksha Sandeepa - Founder & Chief Editor"
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.target.style.display = 'none';
@@ -78,9 +78,9 @@ export default function AboutPage() {
                   <h2 className="text-2xl md:text-3xl font-extrabold text-foreground">Dulaksha Sandeepa</h2>
                   <p className="text-sm font-medium text-muted-foreground">Science Explorer &amp; Digital Technology Specialist</p>
                 </div>
-                
+
                 <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                  &quot;Science is not merely a collection of isolated facts—it is a continuous pursuit of truth through empirical verification. I founded Daily Science News to translate dense academic papers, astrophysical telemetry, and peer-reviewed studies into accessible, context-rich journalism for readers worldwide.&quot;
+                  &quot;Science is not merely a collection of isolated facts—it is a continuous pursuit of truth through empirical verification. I founded Daily Calculator to translate dense academic papers, astrophysical telemetry, and peer-reviewed studies into accessible, context-rich journalism for readers worldwide.&quot;
                 </p>
 
                 <div className="flex flex-wrap gap-2 justify-center md:justify-start pt-2">
@@ -168,7 +168,7 @@ export default function AboutPage() {
               <h2 className="text-xl font-bold text-foreground">AI Usage &amp; Editorial Oversight Disclosure</h2>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              At Daily Science News, we utilize artificial intelligence strictly as a supportive tool for data synthesis, linguistic grammar optimization, and preliminary research outlines. We maintain strict human editorial oversight:
+              At Daily Calculator, we utilize artificial intelligence strictly as a supportive tool for data synthesis, linguistic grammar optimization, and preliminary research outlines. We maintain strict human editorial oversight:
             </p>
             <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-2">
               <li>No article is published without complete human editorial review, factual cross-examination, and editorial approval by Dulaksha Sandeepa.</li>
@@ -183,11 +183,11 @@ export default function AboutPage() {
               <ShieldCheck className="text-primary" /> Editorial Independence
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Daily Science News operates completely independent of external corporate sponsors, pharmaceutical firms, or space contractors. Our coverage decisions are governed exclusively by scientific significance and public educational value. Advertising displayed on this site adheres to Google AdSense program policies and does not influence our editorial assessments or research critiques.
+              Daily Calculator operates completely independent of external corporate sponsors, pharmaceutical firms, or space contractors. Our coverage decisions are governed exclusively by scientific significance and public educational value. Advertising displayed on this site adheres to Google AdSense program policies and does not influence our editorial assessments or research critiques.
             </p>
             <div className="pt-2">
-              <Link 
-                to="/contact" 
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
                 Contact the Editorial Desk <Mail size={16} />

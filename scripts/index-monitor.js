@@ -1,5 +1,5 @@
 /**
- * Science News Hub Automated 1-Hour Indexing Monitor & Email Alert
+ * Calculator Hub Automated 1-Hour Indexing Monitor & Email Alert
  * 
  * Flow:
  * 1. Submits article URL to Google Indexing API & IndexNow
@@ -87,7 +87,7 @@ export async function sendEmailAlert({ to, subject, html }) {
   }
 
   const payload = JSON.stringify({
-    from: 'Science News Hub Monitor <onboarding@resend.dev>',
+    from: 'Calculator Hub Monitor <onboarding@resend.dev>',
     to: [to || config.recipientEmail],
     subject: subject,
     html: html
@@ -229,7 +229,7 @@ function sleep(ms) {
  */
 export async function monitorArticle(targetUrl, waitMinutes = 60) {
   console.log(`=======================================================`);
-  console.log(`🕵️ Science News Hub: 1-Hour Indexing Monitor & Alert`);
+  console.log(`🕵️ Calculator Hub: 1-Hour Indexing Monitor & Alert`);
   console.log(`=======================================================`);
   console.log(`Target URL: ${targetUrl}`);
   console.log(`Monitoring Window: ${waitMinutes} Minutes\n`);
@@ -271,11 +271,11 @@ export async function monitorArticle(targetUrl, waitMinutes = 60) {
         console.log(`📊 Google Coverage: ${status.coverage} | Verdict: ${status.verdict} | Last Crawled: ${status.lastCrawl}`);
         if (status.isIndexed) {
           console.log(`🎉 [SUCCESS] Article is confirmed INDEXED by Google!`);
-          
+
           // Send Success Confirmation Email
           await sendEmailAlert({
             to: alertConfig.recipientEmail,
-            subject: `✅ [INDEXED] Article is Live on Google Search | Science News Hub`,
+            subject: `✅ [INDEXED] Article is Live on Google Search | Calculator Hub`,
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
                 <h2 style="color: #22543d; margin-top: 0;">🎉 Good News! Your Article is Indexed by Google</h2>
@@ -286,7 +286,7 @@ export async function monitorArticle(targetUrl, waitMinutes = 60) {
                   <strong>Coverage Status:</strong> ${status.coverage}<br />
                   <strong>Googlebot Last Crawl:</strong> ${status.lastCrawl}
                 </div>
-                <p style="font-size: 13px; color: #718096;">Automated notification from Science News Hub Indexing Suite.</p>
+                <p style="font-size: 13px; color: #718096;">Automated notification from Calculator Hub Indexing Suite.</p>
               </div>
             `
           });
@@ -308,7 +308,7 @@ export async function monitorArticle(targetUrl, waitMinutes = 60) {
 
   const alertSent = await sendEmailAlert({
     to: alertConfig.recipientEmail,
-    subject: `🚨 [ALERT] Article NOT Indexed After 1 Hour | Science News Hub`,
+    subject: `🚨 [ALERT] Article NOT Indexed After 1 Hour | Calculator Hub`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 2px solid #e53e3e; border-radius: 12px; background: #fff;">
         <div style="background: #fff5f5; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
@@ -335,7 +335,7 @@ export async function monitorArticle(targetUrl, waitMinutes = 60) {
         </div>
 
         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-        <p style="font-size: 12px; color: #a0aec0; margin: 0;">Automated real-time alert sent by Science News Hub Fast Indexing Suite.</p>
+        <p style="font-size: 12px; color: #a0aec0; margin: 0;">Automated real-time alert sent by Calculator Hub Fast Indexing Suite.</p>
       </div>
     `
   });
@@ -362,7 +362,7 @@ async function main() {
     console.log(`Testing Resend email delivery to ${config.recipientEmail}...`);
     await sendEmailAlert({
       to: config.recipientEmail,
-      subject: `🧪 [Test] Science News Hub Indexing Alert Test`,
+      subject: `🧪 [Test] Calculator Hub Indexing Alert Test`,
       html: `<h3>Test email working! Your Indexing Email Alert system is active.</h3>`
     });
     return;

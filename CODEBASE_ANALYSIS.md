@@ -1,8 +1,8 @@
-# Deep Code Analysis: Science News Site
+# Deep Code Analysis: Calculator Site
 
 ## Executive Summary
 
-**Science-News-site** is a modern, full-featured science news aggregation and publishing platform built with React and modern web technologies. The application is a single-page application (SPA) that showcases scientific discoveries and breakthroughs across multiple categories.
+**Science-News-site** is a modern, full-featured Calculator aggregation and publishing platform built with React and modern web technologies. The application is a single-page application (SPA) that showcases scientific discoveries and breakthroughs across multiple categories.
 
 ---
 
@@ -820,7 +820,7 @@ Pre-installed but underutilized:
 
 ## Conclusion
 
-The **Science News Site** is a well-structured, modern React application with a solid foundation. It demonstrates good component design, responsive layout, and thoughtful UX patterns. However, it has some architectural fragilities (hard-coded routes, mixed ID systems) and missing production features (error handling, analytics, newsletter backend).
+The **Calculator Site** is a well-structured, modern React application with a solid foundation. It demonstrates good component design, responsive layout, and thoughtful UX patterns. However, it has some architectural fragilities (hard-coded routes, mixed ID systems) and missing production features (error handling, analytics, newsletter backend).
 
 **Overall Assessment**: ✅ **Production-Ready with Caveats**
 - Can be deployed as-is
