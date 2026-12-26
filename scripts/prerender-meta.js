@@ -54,6 +54,21 @@ const PAGES = [
         ],
     },
     {
+        slug: 'loan-emi-calculator',
+        title: 'Loan & EMI Calculator — Home, Gold, Car, Personal & Business Loan Prepayment',
+        description:
+            'Free interactive Loan & EMI Calculator for Home Loans, Gold Loans, Car Loans, Personal, Business & Education Loans. Simulate extra monthly prepayments and save thousands in interest.',
+        h1: 'Loan & EMI Prepayment Calculator',
+        summary:
+            'Calculate exact monthly EMIs for Home Loans, Gold Loans, Car Loans, Personal Loans, Business Loans, and Education Loans across 6 currencies, with an interactive Extra Monthly Prepayment savings simulator and dual amortization curve.',
+        highlights: [
+            'Standard EMI Formula: [P × R × (1+R)^N] ÷ [(1+R)^N − 1]',
+            '6 dedicated loan modes: Home Loan, Gold Loan EMI, Car Loan, Personal Loan, Business Loan, Education Loan',
+            'Extra monthly prepayment simulator showing exact interest saved and years shaved off your loan',
+            'Includes 2026 interest rate comparison table and HELOC vs. Home Loan guide',
+        ],
+    },
+    {
         slug: 'health-tools',
         title: 'Interactive Calculators & Health Tools Directory',
         description:

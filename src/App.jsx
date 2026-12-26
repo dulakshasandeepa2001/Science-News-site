@@ -13,6 +13,7 @@ const DisclaimerPage = lazy(() => import('./components/DisclaimerPage.jsx'));
 const BMICalculatorPage = lazy(() => import('./components/BMICalculatorPage.jsx'));
 const PeriodCalculatorPage = lazy(() => import('./components/PeriodCalculatorPage.jsx'));
 const CompoundInterestCalculatorPage = lazy(() => import('./components/CompoundInterestCalculatorPage.jsx'));
+const LoanEMICalculatorPage = lazy(() => import('./components/LoanEMICalculatorPage.jsx'));
 const HealthToolsHubPage = lazy(() => import('./components/HealthToolsHubPage.jsx'));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage.jsx'));
 
@@ -46,6 +47,7 @@ function App() {
           <Route path="/bmi-calculator" element={<BMICalculatorPage />} />
           <Route path="/period-calculator" element={<PeriodCalculatorPage />} />
           <Route path="/compound-interest-calculator" element={<CompoundInterestCalculatorPage />} />
+          <Route path="/loan-emi-calculator" element={<LoanEMICalculatorPage />} />
 
           {/* Clean Canonical Redirects for Alias Routes (prevents duplicate indexing) */}
           <Route path="/tools" element={<Navigate to="/health-tools" replace />} />
@@ -56,6 +58,11 @@ function App() {
           <Route path="/tools/compound-interest-calculator" element={<Navigate to="/compound-interest-calculator" replace />} />
           <Route path="/sip-calculator" element={<Navigate to="/compound-interest-calculator" replace />} />
           <Route path="/investment-calculator" element={<Navigate to="/compound-interest-calculator" replace />} />
+          <Route path="/emi-calculator" element={<Navigate to="/loan-emi-calculator" replace />} />
+          <Route path="/home-loan-calculator" element={<Navigate to="/loan-emi-calculator" replace />} />
+          <Route path="/mortgage-calculator" element={<Navigate to="/loan-emi-calculator" replace />} />
+          <Route path="/loan-calculator" element={<Navigate to="/loan-emi-calculator" replace />} />
+          <Route path="/gold-loan-calculator" element={<Navigate to="/loan-emi-calculator" replace />} />
 
           {/* 404 Fallback */}
           <Route path="*" element={<NotFoundPage />} />

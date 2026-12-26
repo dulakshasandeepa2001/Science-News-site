@@ -34,6 +34,7 @@ import {
   Orbit,
   Wand2,
   TrendingUp,
+  Landmark,
 } from 'lucide-react';
 
 // Magnetic Cursor-Attracting Button (Organic Spring Physics)
@@ -364,6 +365,35 @@ const HomePage = () => {
       ],
       ctaText: 'Launch Compound Interest Calculator',
     },
+    {
+      id: 'loan-emi-calculator',
+      title: 'Loan & EMI Prepayment Calculator',
+      badge: 'Home, Gold & Business',
+      path: '/loan-emi-calculator',
+      icon: Landmark,
+      accentBorder: 'hover:border-sky-500/60',
+      iconStyle: 'text-sky-500 bg-sky-500/15 border-sky-500/25',
+      badgeStyle: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
+      dotColor: 'bg-sky-500',
+      checkColor: 'text-sky-500',
+      orbBg: 'bg-sky-500',
+      glowColor: 'rgba(14, 165, 233, 0.14)',
+      rimColor: 'rgba(14, 165, 233, 0.45)',
+      ctaStyle: 'bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white shadow-sky-500/25',
+      description:
+        'All-in-one EMI and Home Loan Prepayment calculator supporting Home, Gold, Car, Personal, Business & Education loans with dual amortization curves and interest-savings simulator.',
+      metrics: [
+        { label: 'Loan Modes', value: '6 Types + 6 Currencies' },
+        { label: 'Prepayment Engine', value: 'Live Interest Saved' },
+      ],
+      features: [
+        '1-click modes for Home, Gold, Car, Personal, Business & Education loans',
+        'Interactive Extra Monthly Prepayment & Lump Sum savings engine',
+        'Dual Recharts payoff curve: Standard vs. Prepayment balance',
+        'Full year-by-year amortization schedule & HELOC comparison guide',
+      ],
+      ctaText: 'Launch Loan & EMI Calculator',
+    },
   ];
 
   const faqs = [
@@ -461,11 +491,10 @@ const HomePage = () => {
           <button
             type="button"
             onClick={() => setBubblesEnabled((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-              bubblesEnabled
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${bubblesEnabled
                 ? 'bg-primary text-primary-foreground shadow-sm'
                 : 'text-muted-foreground hover:text-foreground'
-            }`}
+              }`}
             title="Toggle interactive mouse glass bubbles"
           >
             <Wand2 size={12} />
@@ -485,9 +514,8 @@ const HomePage = () => {
                   onClick={() => setBubbleMood(m.id)}
                   aria-label={`Switch bubble color mood to ${m.label}`}
                   title={`${m.label} Mood`}
-                  className={`h-5 w-5 rounded-full ${m.dot} transition-transform cursor-pointer ${
-                    bubbleMood === m.id ? 'scale-115 ring-2 ring-foreground/60' : 'opacity-65 hover:opacity-100'
-                  }`}
+                  className={`h-5 w-5 rounded-full ${m.dot} transition-transform cursor-pointer ${bubbleMood === m.id ? 'scale-115 ring-2 ring-foreground/60' : 'opacity-65 hover:opacity-100'
+                    }`}
                 />
               ))}
             </div>
@@ -605,6 +633,17 @@ const HomePage = () => {
                     <ArrowRight size={16} />
                   </Link>
                 </MagneticButton>
+
+                <MagneticButton>
+                  <Link
+                    to="/loan-emi-calculator"
+                    className="glass-shimmer inline-flex items-center gap-2.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-semibold px-7 py-4 rounded-2xl shadow-xl shadow-sky-500/25 transition-all text-sm"
+                  >
+                    <Landmark size={18} />
+                    Loan &amp; EMI Calculator
+                    <ArrowRight size={16} />
+                  </Link>
+                </MagneticButton>
               </div>
 
               {/* Artistic Frosted Glass Interactive Playground */}
@@ -626,11 +665,10 @@ const HomePage = () => {
                     <button
                       type="button"
                       onClick={() => setActivePreview('period')}
-                      className={`relative px-4 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                        activePreview === 'period'
+                      className={`relative px-4 py-1.5 rounded-xl text-xs font-bold transition-colors ${activePreview === 'period'
                           ? 'text-rose-600 dark:text-rose-400'
                           : 'text-muted-foreground hover:text-foreground'
-                      }`}
+                        }`}
                     >
                       {activePreview === 'period' && (
                         <motion.span
@@ -647,11 +685,10 @@ const HomePage = () => {
                     <button
                       type="button"
                       onClick={() => setActivePreview('bmi')}
-                      className={`relative px-4 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                        activePreview === 'bmi'
+                      className={`relative px-4 py-1.5 rounded-xl text-xs font-bold transition-colors ${activePreview === 'bmi'
                           ? 'text-emerald-600 dark:text-emerald-400'
                           : 'text-muted-foreground hover:text-foreground'
-                      }`}
+                        }`}
                     >
                       {activePreview === 'bmi' && (
                         <motion.span
@@ -932,12 +969,12 @@ const HomePage = () => {
                 </Link>
               </motion.div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                {calculators.map((tool, index) => (
-                  <HolographicGlassCard key={tool.id} tool={tool} index={index} />
-                ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+                  {calculators.map((tool, index) => (
+                    <HolographicGlassCard key={tool.id} tool={tool} index={index} />
+                  ))}
+                </div>
               </div>
-            </div>
           </section>
 
           {/* Interactive 60-Second Zen Biometric Breathing Orb */}

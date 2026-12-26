@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Droplets, Scale, TrendingUp, ArrowRight, Sparkles } from 'lucide-react';
+import { Droplets, Scale, TrendingUp, Landmark, ArrowRight, Sparkles } from 'lucide-react';
 
 const ALL_CALCULATORS = [
   {
@@ -31,6 +31,16 @@ const ALL_CALCULATORS = [
     hoverBorder: 'hover:border-amber-500/50',
     description:
       'Simulate exponential portfolio growth with monthly SIPs, Rule of 72, inflation adjustment, and your $1M milestone.',
+  },
+  {
+    id: 'loan',
+    title: 'Loan & EMI Prepayment Calculator',
+    path: '/loan-emi-calculator',
+    icon: Landmark,
+    accent: 'text-sky-500 bg-sky-500/10 border-sky-500/20',
+    hoverBorder: 'hover:border-sky-500/50',
+    description:
+      'Calculate Home, Gold, Car, Personal & Business Loan EMIs and see how extra monthly prepayments save thousands.',
   },
 ];
 

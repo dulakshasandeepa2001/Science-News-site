@@ -7,6 +7,7 @@
 - [Period Calculator & Ovulation Calendar](https://sciencenewshub.click/period-calculator): Scientific menstrual cycle predictor estimating upcoming period dates, 6-day fertile window, peak ovulation day, and evidence-based cramp relief protocols.
 - [Smart BMI & Body Roundness Index (BRI) Calculator](https://sciencenewshub.click/bmi-calculator): Free clinical Body Mass Index (BMI), Body Roundness Index (BRI), Ponderal Index, WHO Asian cutoffs, and GLP-1 weight loss medication eligibility calculator.
 - [Compound Interest & Wealth Growth Calculator](https://sciencenewshub.click/compound-interest-calculator): Interactive SIP and compound interest calculator with glowing growth curves, Rule of 72, inflation adjustment, and When You Hit $1M milestone tracker.
+- [Loan & EMI Prepayment Calculator](https://sciencenewshub.click/loan-emi-calculator): All-in-one Home, Gold, Car, Personal, Business & Education Loan EMI calculator with interactive extra monthly prepayment savings simulator and dual amortization curves.
 - [Health Tools Directory](https://sciencenewshub.click/health-tools): Hub directory for our interactive clinical health calculators.
 
 ## Trust, Editorial & Legal Pages

@@ -61,6 +61,12 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/loan-emi-calculator" className="text-sky-600 dark:text-sky-400 hover:text-sky-500 transition-colors flex items-center justify-between group font-semibold">
+                  <span>Loan &amp; EMI Prepayment Calculator</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
+              <li>
                 <Link to="/health-tools" className="text-muted-foreground hover:text-primary transition-colors flex items-center justify-between group">
                   <span>Health Tools Directory</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />

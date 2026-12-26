@@ -12,7 +12,8 @@ import {
   Sparkles,
   Droplets,
   Calendar,
-  TrendingUp
+  TrendingUp,
+  Landmark
 } from 'lucide-react';
 
 export default function HealthToolsHubPage() {
@@ -70,6 +71,24 @@ export default function HealthToolsHubPage() {
         'Full year-by-year compounding schedule table'
       ],
       ctaText: 'Launch Compound Interest Calculator'
+    },
+    {
+      id: 'loan-emi-calculator',
+      title: 'Loan & EMI Prepayment Calculator',
+      badge: '2026 Interactive • New',
+      status: 'active',
+      path: '/loan-emi-calculator',
+      icon: Landmark,
+      color: 'text-sky-500 bg-sky-500/10 border-sky-500/20 group-hover:bg-sky-500/20',
+      description: 'All-in-one Home, Gold, Car, Personal, Business & Education Loan EMI calculator featuring an interactive Extra Monthly Prepayment savings simulator and dual Recharts payoff curve.',
+      features: [
+        '6 Loan Modes (Home, Gold, Car, Personal, Business, Education)',
+        'Extra Monthly & Lump Sum Prepayment interest-savings simulator',
+        'Dual Recharts amortization curve (Standard vs. Prepayment)',
+        '6 Global Currencies (USD, INR, LKR, MYR, EUR, GBP)',
+        'Full year-by-year amortization schedule & HELOC guide'
+      ],
+      ctaText: 'Launch Loan & EMI Calculator'
     }
   ];
 

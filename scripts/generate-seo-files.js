@@ -23,6 +23,7 @@ function main() {
     { path: '/period-calculator', changefreq: 'weekly', priority: '0.95' },
     { path: '/bmi-calculator', changefreq: 'weekly', priority: '0.95' },
     { path: '/compound-interest-calculator', changefreq: 'weekly', priority: '0.95' },
+    { path: '/loan-emi-calculator', changefreq: 'weekly', priority: '0.95' },
     { path: '/health-tools', changefreq: 'weekly', priority: '0.9' },
     { path: '/about', changefreq: 'monthly', priority: '0.85' },
     { path: '/contact', changefreq: 'monthly', priority: '0.85' },
