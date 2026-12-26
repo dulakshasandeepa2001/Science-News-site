@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import CookieConsent from './components/CookieConsent.jsx';
 import './App.css';
 
@@ -33,29 +33,29 @@ function App() {
       <CookieConsent />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          {/* Home */}
+          {/* Canonical Core Pages */}
           <Route path="/" element={<HomePage />} />
-
-          {/* Trust, Legal & AdSense Compliance Pages */}
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/disclaimer" element={<DisclaimerPage />} />
 
-          {/* Interactive Health & Clinical Calculators */}
+          {/* Canonical Interactive Calculators */}
           <Route path="/health-tools" element={<HealthToolsHubPage />} />
-          <Route path="/tools" element={<HealthToolsHubPage />} />
           <Route path="/bmi-calculator" element={<BMICalculatorPage />} />
-          <Route path="/tools/bmi-calculator" element={<BMICalculatorPage />} />
           <Route path="/period-calculator" element={<PeriodCalculatorPage />} />
-          <Route path="/tools/period-calculator" element={<PeriodCalculatorPage />} />
-          <Route path="/menses-calculator" element={<PeriodCalculatorPage />} />
-          <Route path="/ovulation-calculator" element={<PeriodCalculatorPage />} />
           <Route path="/compound-interest-calculator" element={<CompoundInterestCalculatorPage />} />
-          <Route path="/tools/compound-interest-calculator" element={<CompoundInterestCalculatorPage />} />
-          <Route path="/sip-calculator" element={<CompoundInterestCalculatorPage />} />
-          <Route path="/investment-calculator" element={<CompoundInterestCalculatorPage />} />
+
+          {/* Clean Canonical Redirects for Alias Routes (prevents duplicate indexing) */}
+          <Route path="/tools" element={<Navigate to="/health-tools" replace />} />
+          <Route path="/tools/bmi-calculator" element={<Navigate to="/bmi-calculator" replace />} />
+          <Route path="/tools/period-calculator" element={<Navigate to="/period-calculator" replace />} />
+          <Route path="/menses-calculator" element={<Navigate to="/period-calculator" replace />} />
+          <Route path="/ovulation-calculator" element={<Navigate to="/period-calculator" replace />} />
+          <Route path="/tools/compound-interest-calculator" element={<Navigate to="/compound-interest-calculator" replace />} />
+          <Route path="/sip-calculator" element={<Navigate to="/compound-interest-calculator" replace />} />
+          <Route path="/investment-calculator" element={<Navigate to="/compound-interest-calculator" replace />} />
 
           {/* 404 Fallback */}
           <Route path="*" element={<NotFoundPage />} />

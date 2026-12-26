@@ -13,6 +13,7 @@ import {
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import SEOHead from './SEOHead.jsx';
+import RelatedCalculators from './RelatedCalculators.jsx';
 import {
   TrendingUp,
   DollarSign,
@@ -1155,6 +1156,33 @@ Calculated via: https://sciencenewshub.click/compound-interest-calculator`;
                 </div>
               </section>
 
+              {/* Authoritative Financial References (E-E-A-T & GEO Citations) */}
+              <section className="rounded-2xl border bg-card p-5 space-y-2">
+                <h3 className="text-sm font-extrabold text-foreground uppercase tracking-wider">
+                  Authoritative Financial References
+                </h3>
+                <ul className="text-xs text-muted-foreground space-y-1.5 list-disc list-inside leading-relaxed">
+                  <li>
+                    <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                      U.S. Securities and Exchange Commission (Investor.gov)
+                    </a>{' '}
+                    — Official Compound Interest &amp; Long-Term Saving Methodology.
+                  </li>
+                  <li>
+                    <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                      U.S. Bureau of Labor Statistics (CPI)
+                    </a>{' '}
+                    — Historical Consumer Price Index Inflation Benchmarks.
+                  </li>
+                  <li>
+                    <a href="https://www.cfainstitute.org/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                      CFA Institute
+                    </a>{' '}
+                    — Time Value of Money, Effective Annual Rate (EAR), and Dollar-Cost Averaging Principles.
+                  </li>
+                </ul>
+              </section>
+
               {/* Financial Disclaimer Box */}
               <div className="rounded-2xl border bg-muted/30 p-5 flex items-start gap-3 text-xs text-muted-foreground">
                 <Info size={18} className="text-primary shrink-0 mt-0.5" />
@@ -1173,6 +1201,8 @@ Calculated via: https://sciencenewshub.click/compound-interest-calculator`;
             </div>
           </article>
         </main>
+
+        <RelatedCalculators current="compound" />
 
         <Footer />
       </div>

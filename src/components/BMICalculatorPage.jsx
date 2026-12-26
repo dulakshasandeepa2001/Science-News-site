@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import SEOHead from './SEOHead.jsx';
+import RelatedCalculators from './RelatedCalculators.jsx';
 import {
   Scale,
   Calculator,
@@ -1076,12 +1077,47 @@ Calculate yours at: https://sciencenewshub.click/bmi-calculator`;
           </div>
         </section>
 
+        {/* Authoritative Clinical References (E-E-A-T & GEO Citations) */}
+        <section className="max-w-3xl mx-auto p-5 rounded-2xl border bg-card space-y-2">
+          <h3 className="text-sm font-extrabold text-foreground uppercase tracking-wider">
+            Clinical References &amp; Standards
+          </h3>
+          <ul className="text-xs text-muted-foreground space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>
+              <a href="https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                World Health Organization (WHO)
+              </a>{' '}
+              — Adult Body Mass Index (BMI) Classifications &amp; Asian Cutoff Guidelines.
+            </li>
+            <li>
+              <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                Centers for Disease Control and Prevention (CDC)
+              </a>{' '}
+              — Adult BMI Categories and Clinical Screening Standards.
+            </li>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/23757410/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                Thomas et al., Obesity (PubMed)
+              </a>{' '}
+              — <em>Relationships between body roundness with body fat and visceral adipose tissue</em> (Body Roundness Index formula).
+            </li>
+            <li>
+              <a href="https://www.fda.gov/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                U.S. Food and Drug Administration (FDA)
+              </a>{' '}
+              — Prescribing BMI Thresholds for Chronic Weight Management (GLP-1 Receptor Agonists).
+            </li>
+          </ul>
+        </section>
+
         {/* Medical & Clinical Disclaimer */}
         <div className="p-4 rounded-2xl bg-muted/40 border text-center text-xs text-muted-foreground/80 max-w-3xl mx-auto">
           <strong>Medical Disclaimer:</strong> This BMI and Body Roundness Index calculator is designed exclusively for informational and educational screening purposes. It is not intended to provide clinical medical diagnoses or replace personal consultations with licensed healthcare providers. Consult your physician before initiating any medical weight management or pharmaceutical regimen.
         </div>
 
       </main>
+
+      <RelatedCalculators current="bmi" />
 
       <Footer />
     </div>

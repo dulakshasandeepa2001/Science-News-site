@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import SEOHead from './SEOHead.jsx';
+import RelatedCalculators from './RelatedCalculators.jsx';
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -1431,6 +1432,8 @@ Calculated via: https://sciencenewshub.click/period-calculator`;
         </section>
 
       </main>
+
+      <RelatedCalculators current="period" />
 
       <Footer />
     </div>

@@ -60,7 +60,7 @@
       ]
     },
     {
-      "source": "/news-sitemap.xml",
+      "source": "/page-sitemap.xml",
       "headers": [
         {
           "key": "Content-Type",
@@ -73,33 +73,19 @@
       ]
     },
     {
-      "source": "/rss.xml",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/rss+xml; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/feed.xml",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/rss+xml; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
       "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/ads.txt",
       "headers": [
         {
           "key": "Content-Type",
